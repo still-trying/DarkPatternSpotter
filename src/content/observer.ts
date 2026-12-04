@@ -2,6 +2,7 @@ import { OVERLAY_HOST_ID } from './scanner';
 
 /** Calls onChange (debounced) when the DOM changes in a way that could affect findings. */
 export function observeDom(onChange: () => void, delayMs = 800, minGapMs = 2000): () => void {
+  if (!document.body) return () => {};
   let timer: ReturnType<typeof setTimeout> | undefined;
   let lastRun = 0;
   const mo = new MutationObserver((records) => {

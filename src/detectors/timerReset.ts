@@ -72,17 +72,26 @@ export function looksLikeCountdown(samples: Sample[], toleranceSec = TOLERANCE_S
   return steady >= CONFIRM_SAMPLES - 1 && decrease >= 2;
 }
 
-export function restartedWithinVisit(
+function findRestartJump(
   samples: Sample[],
   toleranceSec = TOLERANCE_SEC,
-): boolean {
+): { from: number; to: number } | undefined {
   for (let i = 1; i < samples.length; i++) {
     const before = samples[i - 1];
     const after = samples[i];
     if (!before || !after) continue;
-    if (after.seconds - before.seconds > toleranceSec) return true;
+    if (after.seconds - before.seconds > toleranceSec) {
+      return { from: before.seconds, to: after.seconds };
+    }
   }
-  return false;
+  return undefined;
+}
+
+export function restartedWithinVisit(
+  samples: Sample[],
+  toleranceSec = TOLERANCE_SEC,
+): boolean {
+  return findRestartJump(samples, toleranceSec) !== undefined;
 }
 
 interface Track {
@@ -144,8 +153,8 @@ async function finish(ctx: ScanContext, tracks: Track[]): Promise<void> {
     if (!first || !last) continue;
 
     const prev = await ctx.timerStore?.get(track.key);
-    const restarted = restartedWithinVisit(track.samples);
-    const verdict = restarted ? 'reset' : judgeReset(prev, first.seconds, first.at);
+    const jump = findRestartJump(track.samples);
+    const verdict = jump ? 'reset' : judgeReset(prev, first.seconds, first.at);
 
     saveProgress(
       ctx,
@@ -160,8 +169,8 @@ async function finish(ctx: ScanContext, tracks: Track[]): Promise<void> {
     );
 
     if (verdict !== 'reset') continue;
-    const evidence = restarted
-      ? `Timer restarted on this visit from ${formatClock(Math.max(...track.samples.map((s) => s.seconds)))} to ${formatClock(Math.min(...track.samples.map((s) => s.seconds)))}`
+    const evidence = jump
+      ? `Timer restarted on this visit from ${formatClock(jump.from)} to ${formatClock(jump.to)}`
       : `Timer showed ${formatClock(prev?.lastValue ?? first.seconds)} earlier, now shows ${formatClock(first.seconds)}`;
     addHit(ctx, track, evidence);
   }
@@ -231,6 +240,13 @@ async function startPolling(ctx: ScanContext): Promise<void> {
 export const timerReset: Detector = {
   id: 'timerReset',
   run(ctx) {
+    if (lastCtx && lastCtx.pageUrl !== ctx.pageUrl) {
+      stopPoller();
+      known.clear();
+    }
+    for (const [id, hit] of known) {
+      if (!hit.element.isConnected) known.delete(id);
+    }
     lastCtx = ctx;
     if (poller === undefined) void startPolling(ctx);
     return [...known.values()];

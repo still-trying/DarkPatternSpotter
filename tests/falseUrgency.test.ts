@@ -64,13 +64,17 @@ describe('falseUrgency', () => {
     }
   });
 
-  // Documents reality: textBlocks climbs up to 2 parents for short phrases, so a two-word
-  // phrase can resolve to a very wide element. See MEMORY.md B-008.
-  it('resolves a two-word phrase to a wide element (known limitation)', async () => {
+  // Regression test for B-008: short phrases must stay on their block, not climb to BODY/HTML.
+  it('keeps a two-word phrase on its own element instead of climbing to BODY or HTML', async () => {
     setBody('<p>Ends soon</p>');
     const hits = await falseUrgency.run(makeCtx());
     expect(hits).toHaveLength(1);
-    expect(hits[0]?.element.tagName).toBe('HTML');
+    expect(hits[0]?.element.tagName).toBe('P');
+
+    setBody('<span><b>Ends</b> soon</span>');
+    const nestedHits = await falseUrgency.run(makeCtx());
+    expect(nestedHits).toHaveLength(1);
+    expect(nestedHits[0]?.element.tagName).toBe('SPAN');
   });
 
   it('ignores hidden text', async () => {

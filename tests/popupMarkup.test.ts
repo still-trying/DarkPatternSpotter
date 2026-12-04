@@ -5,6 +5,7 @@ import { RiskPill } from '../src/popup/components/RiskPill';
 import { FindingRow } from '../src/popup/components/FindingRow';
 import { Header } from '../src/popup/components/Header';
 import { EmptyState } from '../src/popup/components/EmptyState';
+import { statusMessage } from '../src/popup/App';
 import type { Finding, RiskLabel } from '../src/shared/types';
 
 const finding: Finding = {
@@ -65,5 +66,12 @@ describe('Header and EmptyState', () => {
     const html = renderToStaticMarkup(createElement(EmptyState));
     expect(html).toContain('No tricks spotted on this page');
     expect(html).toContain('doesn&#x27;t prove the page is clean');
+  });
+
+  it('distinguishes master-off, site-paused, scanning, and active states', () => {
+    expect(statusMessage(false, false, true)).toContain('turned off');
+    expect(statusMessage(true, true, true)).toContain('Paused on this site');
+    expect(statusMessage(true, false, false)).toContain('Scanning this page');
+    expect(statusMessage(true, false, true)).toBeNull();
   });
 });

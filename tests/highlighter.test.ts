@@ -1,5 +1,6 @@
 import { beforeEach, describe, expect, it } from 'vitest';
 import * as highlighter from '../src/content/highlighter';
+import { observeDom } from '../src/content/observer';
 import { OVERLAY_HOST_ID } from '../src/content/scanner';
 import type { DetectorHit } from '../src/detectors/types';
 
@@ -65,5 +66,37 @@ describe('highlighter', () => {
 
   it('can be cleared before anything was rendered', () => {
     expect(() => highlighter.clear()).not.toThrow();
+  });
+
+  it('keeps badges and tooltips inside the viewport near screen edges', () => {
+    const mid = highlighter.computePlacement({ left: 100, top: 100, width: 200, height: 40 }, 1280, 900);
+    expect(mid.badgeLeft).toBe(-12);
+    expect(mid.badgeTop).toBe(-12);
+    expect(mid.tipLeft).toBe(0);
+    expect(mid.flipTipUp).toBe(false);
+
+    const topFlush = highlighter.computePlacement({ left: 0, top: 0, width: 1280, height: 60 }, 1280, 900);
+    expect(topFlush.boxLeft + topFlush.badgeLeft).toBeGreaterThanOrEqual(2);
+    expect(topFlush.boxTop + topFlush.badgeTop).toBeGreaterThanOrEqual(2);
+    expect(topFlush.boxLeft + topFlush.tipLeft).toBeGreaterThanOrEqual(8);
+
+    const rightEdge = highlighter.computePlacement({ left: 1180, top: 100, width: 90, height: 30 }, 1280, 900);
+    expect(rightEdge.boxLeft + rightEdge.tipLeft + 260).toBeLessThanOrEqual(1280 - 8);
+
+    const bottomEdge = highlighter.computePlacement({ left: 40, top: 830, width: 400, height: 60 }, 1280, 900);
+    expect(bottomEdge.flipTipUp).toBe(true);
+  });
+});
+
+describe('observeDom', () => {
+  it('does not throw when document.body is null', () => {
+    const original = Object.getOwnPropertyDescriptor(Document.prototype, 'body');
+    Object.defineProperty(document, 'body', { value: null, configurable: true });
+    try {
+      expect(() => observeDom(() => {})()).not.toThrow();
+    } finally {
+      if (original) Object.defineProperty(document, 'body', original);
+      else delete (document as { body?: unknown }).body;
+    }
   });
 });

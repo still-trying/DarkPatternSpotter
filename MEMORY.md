@@ -95,7 +95,7 @@ _(Add new rows. If a decision is reversed, add a new row and mark the old one "s
 | B-005 | 2026-12-04 | Nothing is marked on the page yet; findings appear only in the popup until the Phase 2 highlighter lands | medium | resolved 2026-12-04 (Phase 2) |
 | B-006 | 2026-12-04 | Marks, badges, tooltips and the pulse were never seen on screen; only their structure is tested | medium | open |
 | B-007 | 2026-12-04 | Popup rows are unstyled `<button>` elements until `styles.css` and the DESIGN components land in Phase 8 | low | resolved 2026-12-04 (Phase 8) |
-| B-008 | 2026-12-04 | A two-word phrase such as "Ends soon" climbs to `<html>` in `textBlocks`, so its mark would outline the whole page. Verified by test. Proposed fix, not applied: stop the climb before `documentElement` and skip page-level elements in the detectors | medium | open |
+| B-008 | 2026-12-04 | A two-word phrase such as "Ends soon" climbs to `<html>` in `textBlocks`, so its mark would outline the whole page. Verified by test. Proposed fix, not applied: stop the climb before `documentElement` and skip page-level elements in the detectors | medium | resolved 2026-12-04 (`textBlocks` stops before `root`/`body`/`documentElement`) |
 | B-009 | 2026-12-04 | The false-urgency rules are English-only and cannot tell real scarcity from fake; wording is always "Possible …" | expected (PRD §7) | open |
 | B-010 | 2026-12-04 | The "box the user ticked is not flagged" rule depends on `event.isTrusted`, so jsdom cannot exercise it (synthetic events are always untrusted). Only a manual Chrome run can confirm it | medium | open |
 | B-011 | 2026-12-04 | Classifier figures (precision 0.800, recall 1.000) come from a 33-row split of a *curated* dataset, not from real pages, so PRD §10's ≥ 0.80 precision is unproven | medium | open |
@@ -300,6 +300,10 @@ Follows "Keep a Changelog" style. Newest first.
 - Evaluation harness: `src/eval/entry.ts` exposes `window.__DPS_scan` (pure detectors, no `chrome.*`) and builds to the unshipped `dist-eval/eval-bundle.js`, `eval/collect.py` saves rendered pages with inlined CSS, `eval/run_eval.py` matches findings to hand labels and reports per-category precision/recall plus naive baselines and clean-page false positives, `eval/labels.json` holds 10 hand-labelled pages, and the README now shows the measured table with an honest limitations section (Phase 9).
 - Release polish: 16/48/128 PNG icons rendered from the committed `public/icons/logo.svg` and wired into the manifest, `eval/check_privacy.py` (static scan plus a recorded popup run: 0 network APIs, 0 network requests), a README with pitch, features, diagram, 3-step install, measured table, limitations, privacy proof, structure, commands and design notes, and a git-ignored `darkpatternspotter-v0.1.0.zip` (Phase 10).
 - Session report: `REPORT.md` summarises the 42 decisions, the files and their purposes, the security and privacy measures with their evidence, and all failures with their causes, written from measured repository output.
+- Fixed `B-008` in `src/content/scanner.ts`: `textBlocks()` no longer climbs into `root`, `<body>`, or `<html>` for short phrases.
+- Fixed `src/detectors/timerReset.ts`: in-visit restart evidence now reports the actual `from -> to` jump instead of `max -> min`, and `timerReset.run()` prunes disconnected elements and clears prior hits on SPA URL changes.
+- Fixed `src/popup/App.tsx` and `src/popup/styles.css`: added a distinct master-off message via `statusMessage()`, added clipboard `.catch()` logging, and changed `.row:focus-visible` `outline-offset` to `-2px` so the focus ring does not clip inside the scrollable list.
+- Fixed `src/content/highlighter.ts` and `src/content/observer.ts`: clamped overlay badge/tooltip coordinates inside the viewport near screen edges (flipping bottom tooltips upward) and guarded `observeDom()` when `document.body` is null.
 
 ## Handy reminders
 

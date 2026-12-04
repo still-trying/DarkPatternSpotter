@@ -20,6 +20,13 @@ const DETECTOR_LABEL: Record<DetectorId, string> = {
 
 const DETECTOR_IDS = Object.keys(DETECTOR_LABEL) as DetectorId[];
 
+export function statusMessage(enabled: boolean, paused: boolean, hasState: boolean): string | null {
+  if (!enabled) return 'DarkPatternSpotter is turned off. Turn it back on any time.';
+  if (paused) return 'Paused on this site. Turn it back on any time.';
+  if (!hasState) return 'Scanning this page. Reload it if nothing appears.';
+  return null;
+}
+
 export function App(): React.JSX.Element {
   const [tabId, setTabId] = useState<number | null>(null);
   const [state, setState] = useState<TabState | null>(null);
@@ -73,10 +80,15 @@ export function App(): React.JSX.Element {
 
   const copyReport = useCallback((): void => {
     if (!state) return;
-    void navigator.clipboard.writeText(buildReport(state)).then(() => {
-      setCopied(true);
-      setTimeout(() => setCopied(false), 2000);
-    });
+    void navigator.clipboard
+      .writeText(buildReport(state))
+      .then(() => {
+        setCopied(true);
+        setTimeout(() => setCopied(false), 2000);
+      })
+      .catch((err: unknown) => {
+        console.warn('[DPS] clipboard write failed', err);
+      });
   }, [state]);
 
   const clearTimers = useCallback((): void => {
@@ -89,6 +101,7 @@ export function App(): React.JSX.Element {
   const origin = state?.origin ?? null;
   const paused = origin !== null && settings.disabledOrigins.includes(origin);
   const findings = state ? sortFindings(state.findings) : [];
+  const status = statusMessage(settings.enabled, paused, state !== null);
 
   const togglePause = (): void => {
     if (origin === null) return;
@@ -109,13 +122,9 @@ export function App(): React.JSX.Element {
         onToggle={() => update({ ...settings, enabled: !settings.enabled })}
       />
 
-      {paused ? (
-        <p className="paused">Paused on this site. Turn it back on any time.</p>
-      ) : state === null ? (
-        <p className="paused">Scanning this page. Reload it if nothing appears.</p>
-      ) : findings.length === 0 ? (
-        <EmptyState />
-      ) : (
+      {status ? (
+        <p className="paused">{status}</p>
+      ) : state && findings.length > 0 ? (
         <>
           <Verdict state={state} count={findings.length} />
           <ul className="rows">
@@ -128,6 +137,8 @@ export function App(): React.JSX.Element {
             ))}
           </ul>
         </>
+      ) : (
+        <EmptyState />
       )}
 
       <footer className="footer">

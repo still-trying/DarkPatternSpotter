@@ -201,6 +201,46 @@ describe('timerReset polling', () => {
     expect(await timerReset.run(ctx)).toHaveLength(0);
   });
 
+  it('reports the restart direction accurately and drops disconnected timer hits', async () => {
+    const { ctx, requestRescan } = await run('00:00:05', undefined, [
+      '00:00:04',
+      '00:00:03',
+      '00:02:00',
+      '00:01:59',
+      '00:01:58',
+      '00:01:57',
+      '00:01:56',
+      '00:01:55',
+      '00:01:54',
+      '00:01:53',
+    ]);
+
+    expect(requestRescan).toHaveBeenCalled();
+    const hits = await timerReset.run(ctx);
+    expect(hits).toHaveLength(1);
+    expect(hits[0]?.evidence).toContain('from 00:00:03 to 00:02:00');
+
+    hits[0]?.element.remove();
+    expect(await timerReset.run(ctx)).toHaveLength(0);
+  });
+
+  it('clears previous hits when the page URL changes', async () => {
+    const { ctx } = await run('00:00:05', undefined, [
+      '00:00:04',
+      '00:00:03',
+      '00:02:00',
+      '00:01:59',
+      '00:01:58',
+      '00:01:57',
+      '00:01:56',
+      '00:01:55',
+      '00:01:54',
+      '00:01:53',
+    ]);
+    expect(await timerReset.run(ctx)).toHaveLength(1);
+    expect(await timerReset.run({ ...ctx, pageUrl: 'https://example.test/other' })).toHaveLength(0);
+  });
+
   it('does not poll when the page has no countdown text', async () => {
     setBody('<p>No timer here, just a price of ₹499.</p>');
     const ctx = makeCtx({ timerStore: { get: async () => undefined, set: async () => {} } });

@@ -108,8 +108,13 @@ export function* textBlocks(
       continue;
     }
     let climbs = 0;
+    // Never climb into root, <body>, or <html>, or short phrases will outline the whole page.
     while (
+      el !== root &&
       el.parentElement &&
+      el.parentElement !== root &&
+      el.parentElement !== ownerDoc.body &&
+      el.parentElement !== ownerDoc.documentElement &&
       climbs < 2 &&
       normalizeText(el.textContent ?? '').split(' ').length < 3
     ) {
