@@ -1,0 +1,14 @@
+{
+  "clean-docs-clipboard.html": [],
+  "clean-docs-js.html": [],
+  "clean-docs-python-re.html": [],
+  "clean-example-page.html": [],
+  "clean-wiki-checkout.html": [],
+  "clean-wiki-dark-pattern.html": [],
+  "clean-wiki-font.html": [],
+  "shop-hotel-search.html": [],
+  "shop-rental-search.html": [],
+  "holdout-shop-hotel.html": [
+    { "category": "false_urgency", "text_contains": "most booked today" }
+  ]
+}

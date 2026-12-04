@@ -1,0 +1,10 @@
+node_modules
+dist
+dist-eval
+eval/snapshots
+eval/results
+ml/data/raw
+.venv
+__pycache__
+*.zip
+.DS_Store

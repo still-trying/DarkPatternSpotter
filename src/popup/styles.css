@@ -1,0 +1,271 @@
+body {
+  margin: 0;
+  width: 360px;
+  background: var(--paper);
+  color: var(--ink);
+  font-family: var(--font);
+  font-size: 14px;
+  line-height: 20px;
+}
+
+.popup {
+  display: flex;
+  flex-direction: column;
+  max-height: 560px;
+}
+
+/* Header: name on the left, master switch on the right. */
+.header {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  padding: var(--space-3) var(--space-4);
+  border-bottom: 1px solid var(--rule);
+}
+.brand {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+}
+.brand svg {
+  width: 20px;
+  height: 20px;
+}
+.brand-name {
+  font-size: 15px;
+  font-weight: 700;
+}
+.switch {
+  display: flex;
+  align-items: center;
+  gap: var(--space-1);
+  margin-left: auto;
+  font-size: 12px;
+  line-height: 16px;
+}
+
+/* Verdict: the popup headline plus risk pill and origin. */
+.verdict {
+  padding: var(--space-4);
+  border-bottom: 1px solid var(--rule);
+}
+.verdict-line {
+  margin: 0 0 var(--space-2);
+  font-size: 20px;
+  line-height: 26px;
+  font-weight: 700;
+}
+.verdict-meta {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  font-size: 12px;
+  line-height: 16px;
+}
+.origin {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  opacity: 0.8;
+}
+
+/* Paper as the pill text follows the theme: white on the light colours, near-black on the
+   dark ones, which is what keeps white-on-pink from failing AA in dark mode. */
+.pill {
+  padding: 2px 10px;
+  border-radius: 999px;
+  color: var(--paper);
+  font-size: 12px;
+  line-height: 16px;
+  font-weight: 700;
+}
+.pill-none {
+  background: var(--clear);
+}
+.pill-low {
+  background: var(--plum);
+}
+.pill-medium {
+  background: var(--amber);
+}
+.pill-high {
+  background: var(--flag);
+}
+
+/* Finding rows: hairline-divided list items, whole row is a button. */
+.rows {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  overflow-y: auto;
+}
+.row-item {
+  margin: 0;
+}
+.row {
+  display: grid;
+  grid-template-columns: 3px 1fr;
+  gap: var(--space-3);
+  width: 100%;
+  padding: var(--space-3) var(--space-4);
+  border: 0;
+  border-bottom: 1px solid var(--rule);
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+.row:focus-visible {
+  outline: 2px solid var(--lens);
+  outline-offset: 2px;
+}
+.edge {
+  width: 3px;
+  border-radius: 1px;
+  align-self: stretch;
+}
+.edge-high {
+  background: var(--flag);
+}
+.edge-medium {
+  background: var(--amber);
+}
+.edge-low {
+  background: var(--plum);
+}
+.row-body {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-1);
+}
+.row-title,
+.row-evidence,
+.row-why,
+.row-cat {
+  display: block;
+}
+.row-head {
+  font-size: 15px;
+  line-height: 20px;
+  font-weight: 700;
+}
+.row-evidence {
+  font-size: 13px;
+  line-height: 18px;
+  font-style: italic;
+}
+.row-why {
+  font-size: 14px;
+  line-height: 20px;
+}
+.row-cat {
+  font-size: 12px;
+  line-height: 16px;
+  opacity: 0.8;
+}
+.glyph-high {
+  color: var(--flag);
+}
+.glyph-medium {
+  color: var(--amber);
+}
+.glyph-low {
+  color: var(--plum);
+}
+
+.empty {
+  padding: var(--space-4);
+  border-bottom: 1px solid var(--rule);
+}
+.empty-line {
+  margin: 0 0 var(--space-2);
+  font-size: 20px;
+  line-height: 26px;
+  font-weight: 700;
+}
+.meta {
+  margin: 0;
+  font-size: 12px;
+  line-height: 16px;
+  max-width: 60ch;
+}
+.paused {
+  margin: 0;
+  padding: var(--space-4);
+  font-size: 14px;
+  line-height: 20px;
+  border-bottom: 1px solid var(--rule);
+}
+
+/* Footer: toggles, actions, privacy line. */
+.footer {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+  padding: var(--space-3) var(--space-4) var(--space-4);
+  border-top: 1px solid var(--rule);
+}
+.footer-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+}
+.btn {
+  padding: 6px 12px;
+  border-radius: 8px;
+  font: inherit;
+  font-size: 13px;
+  cursor: pointer;
+}
+.btn-primary {
+  border: 0;
+  background: var(--lens);
+  color: #fff;
+}
+.btn-quiet {
+  border: 1px solid var(--rule);
+  background: transparent;
+  color: var(--ink);
+}
+.btn:disabled {
+  opacity: 0.5;
+  cursor: default;
+}
+.btn:focus-visible {
+  outline: 2px solid var(--lens);
+  outline-offset: 2px;
+}
+.toggle {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  font-size: 13px;
+  line-height: 18px;
+}
+.settings {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-1);
+  padding-top: var(--space-2);
+  border-top: 1px solid var(--rule);
+}
+.privacy {
+  margin: 0;
+  font-size: 12px;
+  line-height: 16px;
+  opacity: 0.8;
+}
+
+/* Text for screen readers only: severity must not rest on colour and shape alone. */
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  padding: 0;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+  border: 0;
+}

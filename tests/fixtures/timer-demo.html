@@ -1,0 +1,26 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <title>Acme Stays offer</title>
+  </head>
+  <body>
+    <h1>Acme Stays</h1>
+    <p>Book within the offer window:</p>
+    <!-- Resets to 02:00:00 on every load, so a second visit shows a higher value. -->
+    <p>Offer ends in <span id="countdown">02:00:00</span></p>
+    <button>Book now</button>
+    <script>
+      let remaining = 2 * 60 * 60;
+      const el = document.getElementById('countdown');
+      const pad = (n) => String(n).padStart(2, '0');
+      setInterval(() => {
+        remaining = Math.max(0, remaining - 1);
+        const h = Math.floor(remaining / 3600);
+        const m = Math.floor((remaining % 3600) / 60);
+        const s = remaining % 60;
+        el.textContent = `${pad(h)}:${pad(m)}:${pad(s)}`;
+      }, 1000);
+    </script>
+  </body>
+</html>

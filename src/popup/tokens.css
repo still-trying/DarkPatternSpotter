@@ -1,0 +1,64 @@
+/*
+ * Design tokens from DESIGN.md §11.
+ * Atkinson Hyperlegible (SIL Open Font License, licence text in public/fonts/OFL.txt).
+ * url() resolves relative to the built CSS in dist/, so the files live in public/fonts/.
+ */
+@font-face {
+  font-family: "Atkinson Hyperlegible";
+  src: url("fonts/AtkinsonHyperlegible-Regular.woff2") format("woff2");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Atkinson Hyperlegible";
+  src: url("fonts/AtkinsonHyperlegible-Bold.woff2") format("woff2");
+  font-weight: 700;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Atkinson Hyperlegible";
+  src: url("fonts/AtkinsonHyperlegible-Italic.woff2") format("woff2");
+  font-weight: 400;
+  font-style: italic;
+  font-display: swap;
+}
+
+:root {
+  --ink: #10273f;
+  --paper: #fbfcfe;
+  --mist: #edf1f6;
+  --rule: #d3dbe6;
+  --lens: #0a6c8c;
+  --flag: #c8102e;
+  --amber: #b45309;
+  --plum: #7a3e9d;
+  --clear: #1b7f5c;
+  --font: 'Atkinson Hyperlegible', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-5: 24px;
+  --space-6: 32px;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --ink: #e6edf5;
+    --paper: #0f1b2a;
+    --mist: #172638;
+    --rule: #2b3d52;
+    --lens: #4fb3d1;
+    --flag: #ff6b7a;
+    --amber: #f2a900;
+    --plum: #c79be0;
+    --clear: #4cc59a;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  * {
+    animation: none !important;
+    transition: none !important;
+  }
+}

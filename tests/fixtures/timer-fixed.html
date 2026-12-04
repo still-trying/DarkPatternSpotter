@@ -1,0 +1,27 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <title>Acme Stays deadline</title>
+  </head>
+  <body>
+    <h1>Acme Stays</h1>
+    <!-- A genuine deadline: the end time is stored once, so reloading keeps counting down. -->
+    <p>Offer ends in <span id="countdown">--:--:--</span></p>
+    <button>Book now</button>
+    <script>
+      const KEY = 'acme-offer-ends-at';
+      const stored = window.localStorage.getItem(KEY);
+      const endsAt = stored ? Number(stored) : Date.now() + 2 * 60 * 60 * 1000;
+      if (!stored) window.localStorage.setItem(KEY, String(endsAt));
+      const el = document.getElementById('countdown');
+      const pad = (n) => String(n).padStart(2, '0');
+      setInterval(() => {
+        const remaining = Math.max(0, Math.round((endsAt - Date.now()) / 1000));
+        const h = Math.floor(remaining / 3600);
+        const m = Math.floor((remaining % 3600) / 60);
+        el.textContent = `${pad(h)}:${pad(m)}:${pad(remaining % 60)}`;
+      }, 1000);
+    </script>
+  </body>
+</html>

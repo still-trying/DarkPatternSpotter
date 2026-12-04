@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" role="img" aria-label="DarkPatternSpotter">
+  <circle cx="54" cy="54" r="34" fill="none" stroke="#10273F" stroke-width="12"/>
+  <path d="M84 84 L116 116" stroke="#10273F" stroke-width="14" stroke-linecap="round"/>
+  <path d="M44 38 V72" stroke="#0A6C8C" stroke-width="8" stroke-linecap="round"/>
+  <path d="M44 38 H70 L62 48 L70 58 H44 Z" fill="#0A6C8C"/>
+</svg>

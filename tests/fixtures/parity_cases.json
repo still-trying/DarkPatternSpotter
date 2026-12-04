@@ -1,0 +1,98 @@
+[
+  {
+    "text": "No thanks,",
+    "proba": 0.5836865746916436
+  },
+  {
+    "text": "No thanks, I don't want to save my cart",
+    "proba": 0.8602794973565316
+  },
+  {
+    "text": "Back to home",
+    "proba": 0.17265072765991235
+  },
+  {
+    "text": "Next",
+    "proba": 0.13833398851093087
+  },
+  {
+    "text": "Create account",
+    "proba": 0.13833398851093087
+  },
+  {
+    "text": "Continue to payment",
+    "proba": 0.09063907640952909
+  },
+  {
+    "text": "Send email",
+    "proba": 0.13833398851093087
+  },
+  {
+    "text": "Enable notifications",
+    "proba": 0.09872538195719255
+  },
+  {
+    "text": "Disable notifications",
+    "proba": 0.09872538195719255
+  },
+  {
+    "text": "Not right now",
+    "proba": 0.2116493443046658
+  },
+  {
+    "text": "Delete",
+    "proba": 0.13833398851093087
+  },
+  {
+    "text": "No thanks, I don't want to hear about deals",
+    "proba": 0.9288954536139661
+  },
+  {
+    "text": "Accept",
+    "proba": 0.09124776582387727
+  },
+  {
+    "text": "No thanks, I don't want free shipping",
+    "proba": 0.9447199254019198
+  },
+  {
+    "text": "Do not show this again",
+    "proba": 0.15453779323670683
+  },
+  {
+    "text": "No thanks, I hate being organised",
+    "proba": 0.8606368594409094
+  },
+  {
+    "text": "Don't show again",
+    "proba": 0.21130162959514295
+  },
+  {
+    "text": "Proceed to checkout",
+    "proba": 0.14018183798830786
+  },
+  {
+    "text": "Not now",
+    "proba": 0.2116493443046658
+  },
+  {
+    "text": "No thanks, I don't like nice things",
+    "proba": 0.9451035927246363
+  },
+  {
+    "text": "No thanks, I hate saving money",
+    "proba": 0.8383242708230221
+  },
+  {
+    "text": "Continue",
+    "proba": 0.06688270334042362
+  },
+  {
+    "text": "",
+    "proba": 0.13833398851093087
+  },
+  {
+    "text": "???",
+    "proba": 0.13833398851093087
+  }
+]
