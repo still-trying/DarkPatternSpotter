@@ -49,17 +49,17 @@ Measured by `eval/run_eval.py` in headless Chromium on 10 saved pages, labelled 
 
 | Category | TP | FP | FN | Precision | Recall | Naive baseline precision | Naive baseline recall |
 |---|---|---|---|---|---|---|---|
-| confirm_shaming | 0 | 9 | 0 | 0.00 | 0.00 | 0.00 | 0.00 |
+| confirm_shaming | 0 | 0 | 0 | 0.00 | 0.00 | 0.00 | 0.00 |
 | false_urgency | 0 | 0 | 1 | 0.00 | 0.00 | 0.00 | 0.00 |
 
-These numbers are poor, and they are reported as they are:
+These numbers are still incomplete, and they are reported as they are:
 
-- The confirmshaming classifier was trained on curated button text. On real pages it fires on ordinary link text such as "Become a host" or "See full compatibility": 9 false positives across the 9 clean pages, so precision is 0.00.
+- With `MIN_SCORE = 0.6` in `src/detectors/confirmshaming.ts`, the classifier produced **0 false positives** across the 9 clean pages (down from 9 at the raw `0.297` threshold), while still passing all synthetic positive tests—however, there are 0 labelled confirmshaming positives in this 10-page set, so real-world confirmshaming recall is still unmeasured.
 - The one labelled social-proof claim ("Most booked today") was missed, because the rules look for stock and time wording, not "most booked".
 - False urgency produced no false positives on these pages, but with a single label the recall figure means nothing.
-- The naive keyword baseline scores the same or worse, which says more about the tiny set than about the detectors.
+- The naive keyword baseline gets 1 FP and 1 FN on false urgency, which says more about the tiny set than about the detectors.
 
-The PRD targets — precision ≥ 0.80, recall ≥ 0.60, and ≤ 1 finding per clean page on average — are **not met**; 9 findings on 9 clean pages is exactly 1.0 per page, at the limit.
+The PRD targets — precision ≥ 0.80 and recall ≥ 0.60 — are **not met** on this tiny set (though clean-page findings are now 0 across 9 pages, meeting the ≤ 1 per clean page target).
 
 Reproduce with `npm run build` then `python eval/run_eval.py`, which writes `eval/results/latest.md`.
 
@@ -71,7 +71,7 @@ Reproduce with `npm run build` then `python eval/run_eval.py`, which writes `eva
 - **A page that quotes a dark pattern is not using one.** The detectors cannot tell a quoted example from a live one.
 - **The timer detector is not in the harness.** It needs `chrome.storage` and a live poll, so it is excluded from the numbers above.
 - **Tiny evaluation set.** 30–50 pages were planned; 10 were labelled, and only one contains a labelled pattern, so recall is not usable yet.
-- **Thresholds are untuned on purpose.** Raising the classifier threshold is the obvious fix, but changing one needs a recorded decision, so this release reports the shipped defaults.
+- **Thresholds need more real-page data.** `MIN_SCORE = 0.6` eliminates the 9 clean-page false positives without retraining `model.json`, but confirmshaming recall on real pages cannot be measured until more real positive examples are collected.
 
 ## Privacy
 

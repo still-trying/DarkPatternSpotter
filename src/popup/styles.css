@@ -221,7 +221,7 @@ body {
 .btn-primary {
   border: 0;
   background: var(--lens);
-  color: #fff;
+  color: var(--paper);
 }
 .btn-quiet {
   border: 1px solid var(--rule);

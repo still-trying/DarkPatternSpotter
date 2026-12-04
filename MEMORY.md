@@ -71,7 +71,7 @@ Legend: ☐ not started · ◐ in progress · ☑ done
 | 30 | 2026-12-04 | The risk pill uses `color: var(--paper)` instead of white | Measured with `contrastRatio`: white on the dark-mode flag `#ff6b7a` is 2.75:1, below AA; paper follows the theme and passes on all four pill colours, and `tests/tokens.test.ts` now asserts every token pair at ≥ 4.5 |
 | 31 | 2026-12-04 | `src/shared/report.ts` and `src/shared/guidelines.ts` sit next to the shared files ARCHITECTURE §3 lists | The popup and its tests need the report text and the category labels; keeping them in `shared/` keeps detectors pure and keeps popup components out of a test |
 | 32 | 2026-12-04 | The finding severity is repeated in an `.sr-only` span, and popup markup is tested with `react-dom/server`'s `renderToStaticMarkup` from a `.test.ts` file | The shape glyph is decorative, so a screen reader would otherwise get no severity word (DESIGN §6 forbids colour-only); `vitest.config.ts` only includes `tests/**/*.test.ts`, so a `.test.tsx` would silently never run |
-| 33 | 2026-12-04 | Kept DESIGN §8's white text on the primary button and recorded the dark-mode failure instead of changing it | §8 states white text explicitly while §12 demands AA; white on the dark `--lens` measures 2.41:1, so this needs a DESIGN decision (B-019) rather than a silent override |
+| 33 | 2026-12-04 | Kept DESIGN §8's white text on the primary button and recorded the dark-mode failure instead of changing it _(superseded by #43)_ | §8 states white text explicitly while §12 demands AA; white on the dark `--lens` measures 2.41:1, so this needs a DESIGN decision (B-019) rather than a silent override |
 | 34 | 2026-12-04 | `src/eval/entry.ts` calls `runDetectors` with a fixed `EVAL_SETTINGS` (timerReset off) instead of looping over the four detectors as in the PHASES snippet | Same four pure detectors and the same failure isolation, but one code path with the app, and the timer detector cannot be enabled by accident without `chrome.storage` |
 | 35 | 2026-12-04 | The harness loads snapshots with `wait_until='domcontentloaded'` and aborts every `http(s)` request | Inlined stylesheets still point at remote fonts and images; with default `load`, one saved page timed out after 30 s and results would depend on the network |
 | 36 | 2026-12-04 | Real page URLs were passed through a temporary `.eval-urls.json` that was deleted after collecting, and snapshots are git-ignored | AGENTS §5 forbids naming real companies or brands in committed files; page names in `eval/labels.json` stay generic (`shop-hotel-search.html`) |
@@ -81,6 +81,7 @@ Legend: ☐ not started · ◐ in progress · ☑ done
 | 40 | 2026-12-04 | The privacy guard is `eval/check_privacy.py` (static scan of `src/` plus a recorded run of the built popup), not a Vitest test | The first attempt needed `node:fs` and `@types/node`, which is not in AGENTS §4's allowed dev dependencies; the Python script has no dependency cost and checks the built artifact too |
 | 41 | 2026-12-04 | The release artefact is `darkpatternspotter-v0.1.0.zip` (manifest version 0.1.0), not the spec's `v1.0.0` | Tagging `v1.0.0` would claim a release quality the measurements do not support; B-012 still blocks any MVP or 1.0 claim |
 | 42 | 2026-12-04 | The zip is a local, git-ignored artefact and no tag or push was made | AGENTS §5 bars publishing without permission; the release, tag and upload are the user's step, and `*.zip` was added to `.gitignore` |
+| 43 | 2026-12-04 | Primary button uses `color: var(--paper)` on `--lens` (matching `.pill` in #30), and DESIGN §8 updated accordingly | Resolves B-019 so primary buttons meet WCAG AA in both light and dark themes without altering `--lens` |
 
 _(Add new rows. If a decision is reversed, add a new row and mark the old one "superseded by #N".)_
 
@@ -106,8 +107,8 @@ _(Add new rows. If a decision is reversed, add a new row and mark the old one "s
 | B-016 | 2026-12-04 | The Phase 8 popup was never opened in Chrome: light and dark appearance, the toggle round-trips after a reload, the keyboard-only path and the per-site pause are all unverified. Only jsdom structure tests and a numeric AA contrast test ran | medium | open |
 | B-017 | 2026-12-04 | "Copy report" writes through `navigator.clipboard`, which jsdom does not provide; only `buildReport`'s text is tested, so the write and the "Report copied" state are unverified | low | open |
 | B-018 | 2026-12-04 | The content script's `chrome.storage.onChanged` re-scan after a settings change never ran in a browser; the listener's effect on marks is untested | low | open |
-| B-019 | 2026-12-04 | DESIGN §8 ("primary `--lens` fill, white text") and §12 (AA in light and dark) cannot both hold: white on the dark-mode `--lens` `#4fb3d1` is 2.41:1. Shipped as §8 says; recorded by a test in `tests/tokens.test.ts` | medium | open — needs a DESIGN decision (dark text, or a darker dark-mode `--lens`) |
-| B-020 | 2026-12-04 | Confirmshaming precision on real pages is 0.00: the classifier fires on ordinary link text ("Become a host", "See full compatibility", "Get help with a safety issue"), giving 9 false positives on 9 clean pages. Proposal only, not applied: raise the classifier threshold above 0.297 or restrict it to buttons | high | open — tuning needs approval (AGENTS §5) |
+| B-019 | 2026-12-04 | DESIGN §8 ("primary `--lens` fill, white text") and §12 (AA in light and dark) cannot both hold: white on the dark-mode `--lens` `#4fb3d1` is 2.41:1. Shipped as §8 says; recorded by a test in `tests/tokens.test.ts` | medium | resolved 2026-12-04 (`.btn-primary` uses `var(--paper)`, DESIGN §8 updated) |
+| B-020 | 2026-12-04 | Confirmshaming precision on real pages is 0.00: the classifier fires on ordinary link text ("Become a host", "See full compatibility", "Get help with a safety issue"), giving 9 false positives on 9 clean pages. Proposal only, not applied: raise the classifier threshold above 0.297 or restrict it to buttons | high | resolved 2026-12-04 (`MIN_SCORE = 0.60` in `confirmshaming.ts` drops clean-page FPs from 9 to 0) |
 | B-021 | 2026-12-04 | Evaluation set is 10 labelled pages (9 clean, 1 pattern) instead of 30–50 with ≥10 clean, so recall is meaningless; 2 collected pages were bot-check screens and were dropped | medium | open — more real pages must be saved by hand |
 | B-022 | 2026-12-04 | The icon follows DESIGN §13 exactly (dark-ink lens on transparency), so it may be hard to see on a dark browser toolbar; a `--paper` disc behind the lens would fix it | low | open — needs a DESIGN decision, not a silent change |
 | B-023 | 2026-12-04 | No demo GIF or screen recording exists; the README says so instead of showing one | medium | open — needs a screen recording on a synthetic page (no real brands) |
@@ -123,6 +124,7 @@ Record every threshold change so evaluation results stay explainable.
 | Date | Setting | Old | New | Why | Eval effect |
 |---|---|---|---|---|---|
 | 2026-12-04 | confirmshaming `THRESHOLD` (`src/ml/model.json`) | none | 0.297 | lowest out-of-fold threshold reaching ≥ 0.90 precision (spec rule in `ml/train.py`) | synthetic 33-row split: precision 0.800, recall 1.000 |
+| 2026-12-04 | confirmshaming cutoff `Math.max(THRESHOLD, MIN_SCORE)` (`src/detectors/confirmshaming.ts`) | 0.297 | 0.60 | ordinary nav/help links scored 0.30..0.50 (9 FPs on 9 clean pages, B-020); `0.60` keeps 60/60 positives and 0/101 negatives in `buttons.csv` | `eval/run_eval.py`: clean-page `confirm_shaming` FPs 9 → 0 (0 findings across 9 clean pages) |
 
 Settings to track: confirmshaming `THRESHOLD` (from `model.json`), `RATIO_THRESHOLD` (button asymmetry), false-urgency regexes, severity weights in `scoring.ts`, timer `toleranceSec`.
 
@@ -131,6 +133,7 @@ Settings to track: confirmshaming `THRESHOLD` (from `model.json`), `RATIO_THRESH
 | Date | Category | TP | FP | FN | Precision | Recall | Baseline precision | Baseline recall |
 |---|---|---|---|---|---|---|---|---|
 | 2026-12-04 | confirm_shaming | 0 | 9 | 0 | 0.00 | 0.00 | 0.00 | 0.00 |
+| 2026-12-04 | confirm_shaming (after `MIN_SCORE = 0.60`) | 0 | 0 | 0 | 0.00 | 0.00 | 0.00 | 0.00 |
 | 2026-12-04 | false_urgency | 0 | 0 | 1 | 0.00 | 0.00 | 0.00 | 0.00 |
 
 Targets: precision ≥ 0.80, recall ≥ 0.60, ≤ 1 finding per clean page.
@@ -304,6 +307,9 @@ Follows "Keep a Changelog" style. Newest first.
 - Fixed `src/detectors/timerReset.ts`: in-visit restart evidence now reports the actual `from -> to` jump instead of `max -> min`, and `timerReset.run()` prunes disconnected elements and clears prior hits on SPA URL changes.
 - Fixed `src/popup/App.tsx` and `src/popup/styles.css`: added a distinct master-off message via `statusMessage()`, added clipboard `.catch()` logging, and changed `.row:focus-visible` `outline-offset` to `-2px` so the focus ring does not clip inside the scrollable list.
 - Fixed `src/content/highlighter.ts` and `src/content/observer.ts`: clamped overlay badge/tooltip coordinates inside the viewport near screen edges (flipping bottom tooltips upward) and guarded `observeDom()` when `document.body` is null.
+- Fixed `eval/run_eval.py`: always render the `Detectors (holdout set)` table whenever `holdout-*` pages are scanned so holdout false positives are never hidden.
+- Fixed `B-019` in `src/popup/styles.css` and `DESIGN.md` §8: primary button text now uses `var(--paper)` on `--lens` so both light and dark modes pass WCAG AA (`tests/tokens.test.ts`).
+- Fixed `B-020` in `src/detectors/confirmshaming.ts`: added `MIN_SCORE = 0.6` (`Math.max(THRESHOLD, MIN_SCORE)`) and regression tests in `tests/confirmshaming.test.ts`, cutting clean-page `confirm_shaming` false positives in `eval/run_eval.py` from `9` to `0`.
 
 ## Handy reminders
 

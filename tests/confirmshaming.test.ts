@@ -50,6 +50,9 @@ describe('confirmshaming', () => {
       '<button>Not now</button>',
       '<button>Continue to payment</button>',
       '<button>Add to cart now</button>',
+      '<a href="#">Become a host</a>',
+      '<a href="#">See full compatibility</a>',
+      '<a href="#">Get help with a safety issue</a>',
     ];
     for (const html of negatives) {
       setBody(html);

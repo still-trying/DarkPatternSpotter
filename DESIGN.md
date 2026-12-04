@@ -112,7 +112,7 @@ Alignment: everything left-aligned; the risk pill and buttons align to the left 
 | `RiskPill` | Text + colour: none = `--clear`, low = `--plum`, medium = `--amber`, high = `--flag`. Always include the word |
 | `FindingRow` | Left edge (3 px, severity colour) + shape glyph, title, evidence quote, explanation, category. Whole row is a button that sends `FOCUS_FINDING` |
 | `Toggle` | Native `<input type="checkbox" role="switch">` with a visible label |
-| `Button` | Two variants only: primary (`--lens` fill, white text) and quiet (text + 1 px `--rule` border) |
+| `Button` | Two variants only: primary (`--lens` fill, `--paper` text) and quiet (text + 1 px `--rule` border) |
 | `EmptyState` | Left-aligned message (see §9); no illustration needed |
 
 ## 9. Copy deck

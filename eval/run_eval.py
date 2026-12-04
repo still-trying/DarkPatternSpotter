@@ -92,7 +92,7 @@ def main() -> None:
     tuned = {'tp': defaultdict(int), 'fp': defaultdict(int), 'fn': defaultdict(int)}
     holdout = {'tp': defaultdict(int), 'fp': defaultdict(int), 'fn': defaultdict(int)}
     base = {'tp': defaultdict(int), 'fp': defaultdict(int), 'fn': defaultdict(int)}
-    clean_pages, clean_findings, scanned = 0, 0, 0
+    clean_pages, clean_findings, scanned, holdout_scanned = 0, 0, 0, 0
     missing = []
 
     with sync_playwright() as p:
@@ -112,7 +112,10 @@ def main() -> None:
             findings = page.evaluate('window.__DPS_scan()')
             scanned += 1
             # Pages named holdout-* are never tuned on and are reported separately.
-            target = holdout if name.startswith('holdout-') else tuned
+            is_holdout = name.startswith('holdout-')
+            if is_holdout:
+                holdout_scanned += 1
+            target = holdout if is_holdout else tuned
             tp, fp, fn = score(findings, labels)
             for category in CATEGORIES:
                 target['tp'][category] += tp.get(category, 0)
@@ -133,7 +136,7 @@ def main() -> None:
     lines.append(f'- Clean pages flagged: {clean_findings} findings across {clean_pages} pages')
     lines += ['', *rows(tuned['tp'], tuned['fp'], tuned['fn'], 'Detectors (tuned set)')]
     lines += ['', *rows(base['tp'], base['fp'], base['fn'], 'Naive keyword baseline')]
-    if any(holdout['tp'].values()) or any(holdout['fn'].values()):
+    if holdout_scanned > 0:
         lines += ['', *rows(holdout['tp'], holdout['fp'], holdout['fn'], 'Detectors (holdout set)')]
     if missing:
         lines += ['', f'Missing snapshots (not scanned): {", ".join(missing)}']

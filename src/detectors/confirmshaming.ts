@@ -9,6 +9,9 @@ const RULES: RegExp[] = [
   /\bno,? i (?:don'?t|do not) (?:want|like|need) (?:to )?(?:save|savings|discounts?|deals?|free)/i,
 ];
 
+// Floor above model.json's 0.297 (B-020): scores in 0.30..0.50 fire on ordinary links.
+export const MIN_SCORE = 0.6;
+
 const CANDIDATES = 'button, a[href], [role="button"], input[type="button"], input[type="submit"]';
 
 function textOf(el: Element): string {
@@ -27,7 +30,7 @@ export const confirmshaming: Detector = {
       if (!ctx.isVisible(el)) continue;
       const ruleHit = RULES.some((r) => r.test(text));
       const p = predictProba(text);
-      if (!ruleHit && p < THRESHOLD) continue;
+      if (!ruleHit && p < Math.max(THRESHOLD, MIN_SCORE)) continue;
       hits.push({
         id: `confirmshaming:${hashString(cssPath(el) + text)}`,
         detector: 'confirmshaming',

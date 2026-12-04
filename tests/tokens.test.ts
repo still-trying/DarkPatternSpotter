@@ -35,7 +35,6 @@ const rgb = (hex: string): { r: number; g: number; b: number; a: number } => ({
 const ratio = (a: string, b: string): number => contrastRatio(rgb(a), rgb(b));
 
 const AA = 4.5;
-const WHITE = '#ffffff';
 
 describe('popup tokens meet WCAG AA', () => {
   for (const [theme, t] of Object.entries(TOKENS)) {
@@ -53,14 +52,8 @@ describe('popup tokens meet WCAG AA', () => {
     });
   }
 
-  // DESIGN §8 asks for white text on the primary button and §12 asks for AA in both themes.
-  // In light mode both hold; in dark mode they cannot (B-019), so this records the conflict.
-  it('keeps the primary button readable in light mode', () => {
-    expect(ratio(WHITE, TOKENS.light.lens)).toBeGreaterThanOrEqual(AA);
-  });
-
-  it('records the DESIGN §8 / §12 conflict on the dark primary button (B-019)', () => {
-    // White on #4fb3d1 is 2.41:1, below AA; §12 and §8 cannot both be satisfied as written.
-    expect(ratio(WHITE, TOKENS.dark.lens)).toBeLessThan(AA);
+  it('keeps the primary button (--paper on --lens) readable in both themes', () => {
+    expect(ratio(TOKENS.light.paper, TOKENS.light.lens)).toBeGreaterThanOrEqual(AA);
+    expect(ratio(TOKENS.dark.paper, TOKENS.dark.lens)).toBeGreaterThanOrEqual(AA);
   });
 });
