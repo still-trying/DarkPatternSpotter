@@ -3,9 +3,9 @@
 Run from the repo root:  python ml/train.py
 Outputs: src/ml/model.json, tests/fixtures/parity_cases.json
 
-Dataset: ml/data/labeled/buttons.csv is a *curated seed* set written by hand from
-the examples in PRD.md/PHASES.md. It is not collected from real sites, so the
-reported metrics describe a synthetic split, not the web (see MEMORY.md, B-011).
+Dataset: ml/data/labeled/buttons.csv combines the curated seed set with brand-filtered
+confirmshaming positives and clean UI/navigation negatives from the Apache-2.0
+yamanalab/ec-darkpattern dataset (raw checkout in git-ignored ml/data/raw/).
 """
 
 import json

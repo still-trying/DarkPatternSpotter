@@ -99,7 +99,7 @@ _(Add new rows. If a decision is reversed, add a new row and mark the old one "s
 | B-008 | 2026-12-04 | A two-word phrase such as "Ends soon" climbs to `<html>` in `textBlocks`, so its mark would outline the whole page. Verified by test. Proposed fix, not applied: stop the climb before `documentElement` and skip page-level elements in the detectors | medium | resolved 2026-12-04 (`textBlocks` stops before `root`/`body`/`documentElement`) |
 | B-009 | 2026-12-04 | The false-urgency rules are English-only and cannot tell real scarcity from fake; wording is always "Possible …" | expected (PRD §7) | open |
 | B-010 | 2026-12-04 | The "box the user ticked is not flagged" rule depends on `event.isTrusted`, so jsdom cannot exercise it (synthetic events are always untrusted). Only a manual Chrome run can confirm it | medium | open |
-| B-011 | 2026-12-04 | Classifier figures (precision 0.800, recall 1.000) come from a 33-row split of a *curated* dataset, not from real pages, so PRD §10's ≥ 0.80 precision is unproven | medium | open |
+| B-011 | 2026-12-04 | Classifier figures (precision 0.800, recall 1.000) come from a 33-row split of a *curated* dataset, not from real pages, so PRD §10's ≥ 0.80 precision is unproven | medium | mitigated 2026-12-05 (expanded to 813 rows with real `yamanalab/ec-darkpattern` samples; 163-row test split achieves 0.853 precision / 1.000 recall, though real-page `eval/labels.json` still has 0 confirmshaming positives) |
 | B-012 | 2026-12-04 | PRD §6 makes MVP = F1–F7 by the end of Phase 6, while PHASES.md calls Phase 5 "MVP complete". F4 is now built, but F5–F7 are still skeletons without DESIGN polish | medium | open — needs a decision before any MVP tag |
 | B-013 | 2026-12-04 | The asymmetry detector's core claim — a lopsided dialog is flagged, a balanced one is not — has never run against real layout. Deferred to the Phase 9 Playwright harness per AGENTS §6 | medium | resolved 2026-12-05 (verified in Playwright Chromium: `tests/fixtures/demo.html` lopsided dialog flagged, balanced dialog returned `[]`) |
 | B-014 | 2026-12-04 | The timer detector's cross-visit path was proven only against a stubbed `TimerStore` and fake timers; `chrome.storage.local` and a real 1 s poll on a live page are unverified | medium | open |
@@ -125,6 +125,7 @@ Record every threshold change so evaluation results stay explainable.
 |---|---|---|---|---|---|
 | 2026-12-04 | confirmshaming `THRESHOLD` (`src/ml/model.json`) | none | 0.297 | lowest out-of-fold threshold reaching ≥ 0.90 precision (spec rule in `ml/train.py`) | synthetic 33-row split: precision 0.800, recall 1.000 |
 | 2026-12-04 | confirmshaming cutoff `Math.max(THRESHOLD, MIN_SCORE)` (`src/detectors/confirmshaming.ts`) | 0.297 | 0.60 | ordinary nav/help links scored 0.30..0.50 (9 FPs on 9 clean pages, B-020); `0.60` keeps 60/60 positives and 0/101 negatives in `buttons.csv` | `eval/run_eval.py`: clean-page `confirm_shaming` FPs 9 → 0 (0 findings across 9 clean pages) |
+| 2026-12-05 | confirmshaming `THRESHOLD` (`src/ml/model.json`, retrained) | 0.297 | 0.318 | retrained `ml/train.py` on 813 canonical-unique rows (145 pos / 668 neg with Apache-2.0 `yamanalab/ec-darkpattern` + polite decline hard negatives); `MIN_SCORE = 0.60` still guards detector | 163-row test split: class-1 precision 0.853, recall 1.000; `eval/run_eval.py`: 0 clean-page FPs |
 
 Settings to track: confirmshaming `THRESHOLD` (from `model.json`), `RATIO_THRESHOLD` (button asymmetry), false-urgency regexes, severity weights in `scoring.ts`, timer `toleranceSec`.
 
@@ -140,10 +141,10 @@ Targets: precision ≥ 0.80, recall ≥ 0.60, ≤ 1 finding per clean page.
 
 ## Dataset notes (confirmshaming classifier)
 
-- Labelled rows: 60 positives, 101 negatives (161 total, 0 nulls)
-- Sources: **curated by the assistant** from the examples in `PRD.md`/`PHASES.md` — not collected from real sites; no public dataset used
-- Test split: 12 positives / 21 negatives from the 80/20 stratified split; no template-generated variants exist, so nothing synthetic was added to either side
-- Last training run: 2026-12-04 · class-1 precision 0.800, recall 1.000 · model 5 KB · 105 terms · threshold 0.297 · version 1
+- Labelled rows: 145 positives, 668 negatives (813 total, 0 nulls; canonically deduplicated)
+- Sources: curated seed set (`161` rows) + brand-filtered real confirmshaming declines and clean UI/navigation negatives from `yamanalab/ec-darkpattern` (Apache-2.0, raw checkout in git-ignored `ml/data/raw/`) + 12 polite-decline hard negatives
+- Test split: 29 positives / 134 negatives (`163` total) from the 80/20 stratified split
+- Last training run: 2026-12-05 · class-1 precision 0.853, recall 1.000 · model 27 KB · 557 terms · threshold 0.318 · version 1
 - Environment: `.venv` with Python 3.14.4, scikit-learn 1.9.1, pandas 3.1.2, numpy 2.5.5
 
 ## Evaluation set (Phase 9)
@@ -312,6 +313,7 @@ Follows "Keep a Changelog" style. Newest first.
 - Fixed `B-020` in `src/detectors/confirmshaming.ts`: added `MIN_SCORE = 0.6` (`Math.max(THRESHOLD, MIN_SCORE)`) and regression tests in `tests/confirmshaming.test.ts`, cutting clean-page `confirm_shaming` false positives in `eval/run_eval.py` from `9` to `0`.
 - Verified `B-013` in Playwright Chromium (`tests/fixtures/demo.html` flagged all 4 pure detectors including `buttonAsymmetry`; balanced dialog returned `[]`), re-ran `eval/check_privacy.py` (`0` network requests), and rebuilt `darkpatternspotter-v0.1.0.zip` (14 files, 124,957 bytes).
 - Updated `README.md` with Mermaid architecture and scan-lifecycle diagrams, verified evaluation metrics, synthetic fixture test steps, and current prototype status.
+- Expanded `ml/data/labeled/buttons.csv` to 813 canonical-unique rows (145 pos / 668 neg) using Apache-2.0 `yamanalab/ec-darkpattern` + polite hard negatives and retrained `ml/train.py` (`src/ml/model.json`: 27 KB, 557 terms, threshold 0.318; test split class-1 precision 0.853, recall 1.000; 24/24 parity tests and `0` clean-page FPs in `eval/run_eval.py`).
 
 ## Handy reminders
 

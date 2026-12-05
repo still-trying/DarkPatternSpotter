@@ -182,7 +182,7 @@ src/
   popup/              App.tsx, main.tsx, tokens.css, styles.css, components/ (7 UI components)
   shared/             types.ts, messages.ts (runtime guards), settings.ts, scoring.ts, report.ts, guidelines.ts
 tests/                14 Vitest suites + synthetic HTML fixtures + parity_cases.json
-ml/                   buttons.csv (161 curated seed rows), requirements.txt, train.py
+ml/                   buttons.csv (813 curated + ec-darkpattern rows), requirements.txt, train.py
 eval/                 collect.py, run_eval.py, check_privacy.py, labels.json (snapshots/ & results/ git-ignored)
 ```
 
@@ -218,4 +218,5 @@ eval/                 collect.py, run_eval.py, check_privacy.py, labels.json (sn
 
 - **Licence:** MIT ([LICENSE](LICENSE)).
 - **Taxonomy:** Aligned with India's Central Consumer Protection Authority (CCPA) *Guidelines for Prevention and Regulation of Dark Patterns, 2023*.
+- **Dataset:** `ml/data/labeled/buttons.csv` (`813` rows: `145` positives, `668` negatives) combines the curated seed set with brand-filtered real examples from [yamanalab/ec-darkpattern](https://github.com/yamanalab/ec-darkpattern) (Apache License 2.0; raw checkout in git-ignored `ml/data/raw/`).
 - **Typography:** [Atkinson Hyperlegible](https://fonts.google.com/specimen/Atkinson+Hyperlegible) by the Braille Institute (SIL Open Font License, bundled in `public/fonts/OFL.txt`).

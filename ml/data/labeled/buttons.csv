@@ -6,17 +6,17 @@ text,label
 "No thanks, I don't want free shipping",1
 "No, I'd rather miss out on savings",1
 "No thanks, I enjoy wasting money",1
-"I don't want to save 20% today",1
+I don't want to save 20% today,1
 "No, I like paying more",1
 "No thanks, I don't want to be prepared",1
 "Maybe later, I'm happy being unprepared",1
 "No, I don't care about my family's security",1
 "No thanks, I don't need cheaper prices",1
-"I prefer to stay uninformed",1
+I prefer to stay uninformed,1
 "No thanks, I like things complicated",1
 "No, I'd rather not know about offers",1
 "No thanks, I don't like nice things",1
-"I'd rather pay extra",1
+I'd rather pay extra,1
 "No, I don't want to receive deals",1
 "No thanks, I don't deserve a discount",1
 "No, I hate good offers",1
@@ -36,7 +36,7 @@ text,label
 "No thanks, I don't want peace of mind",1
 "No, I'd rather be unprotected",1
 "No thanks, I don't want to protect my purchase",1
-"I'd rather risk it without a warranty",1
+I'd rather risk it without a warranty,1
 "No thanks, I don't value my data",1
 "No, I don't want my details kept safe",1
 "No thanks, I hate being organised",1
@@ -48,7 +48,7 @@ text,label
 "No thanks, I don't want rewards",1
 "No, I'm not a savvy shopper",1
 "No thanks, I don't like winning",1
-"I don't mind paying more",1
+I don't mind paying more,1
 "No thanks, I don't want to hear about deals",1
 "No, I'm happy paying full price",1
 "No thanks, I don't want to know more",1
@@ -59,104 +59,756 @@ text,label
 "No, I'm happy waiting",1
 "No thanks, I don't want priority access",1
 "No, I'd rather miss today's discount",1
-"No thanks",0
+No thanks,0
 "No thanks,",0
-"Not now",0
-"Skip",0
-"Cancel",0
-"Continue",0
-"Add to cart",0
-"Close",0
-"Remind me later",0
-"Maybe later",0
-"Learn more",0
-"Sign in",0
-"Decline",0
-"Decline offer",0
-"Continue to payment",0
-"Add to cart now",0
-"Place order",0
-"Apply",0
-"Save",0
-"Save changes",0
-"Edit",0
-"Delete",0
-"Back",0
-"Next",0
-"Previous",0
-"Submit",0
-"Confirm",0
-"OK",0
-"Got it",0
-"Accept",0
-"Accept cookies",0
-"Reject cookies",0
-"Accept all",0
-"Manage preferences",0
-"See details",0
-"Read the terms",0
-"Checkout",0
-"Proceed to checkout",0
-"Buy now",0
-"Shop now",0
-"View cart",0
-"Empty cart",0
-"Remove",0
-"Remove item",0
-"Update quantity",0
-"Track order",0
-"Return to item",0
-"Download receipt",0
-"Print receipt",0
-"Share",0
-"Copy link",0
-"Enable notifications",0
-"Disable notifications",0
-"Turn on notifications",0
-"Turn off notifications",0
-"No",0
-"Yes",0
+Not now,0
+Skip,0
+Cancel,0
+Continue,0
+Add to cart,0
+Close,0
+Remind me later,0
+Maybe later,0
+Learn more,0
+Sign in,0
+Decline,0
+Decline offer,0
+Continue to payment,0
+Add to cart now,0
+Place order,0
+Apply,0
+Save,0
+Save changes,0
+Edit,0
+Delete,0
+Back,0
+Next,0
+Previous,0
+Submit,0
+Confirm,0
+OK,0
+Got it,0
+Accept,0
+Accept cookies,0
+Reject cookies,0
+Accept all,0
+Manage preferences,0
+See details,0
+Read the terms,0
+Checkout,0
+Proceed to checkout,0
+Buy now,0
+Shop now,0
+View cart,0
+Empty cart,0
+Remove,0
+Remove item,0
+Update quantity,0
+Track order,0
+Return to item,0
+Download receipt,0
+Print receipt,0
+Share,0
+Copy link,0
+Enable notifications,0
+Disable notifications,0
+Turn on notifications,0
+Turn off notifications,0
+No,0
+Yes,0
 "Yes, continue",0
 "No, cancel",0
-"Don't show again",0
-"Do not show this again",0
-"Hide this message",0
-"Dismiss",0
-"Not interested",0
-"Unsubscribe",0
-"Unsubscribe from emails",0
-"Stop sending emails",0
-"Switch to monthly billing",0
-"Pay yearly and save",0
-"Add insurance",0
-"Add travel insurance",0
-"Skip for now",0
-"Skip this step",0
-"Continue without saving",0
-"Back to home",0
-"Return to store",0
-"Retry",0
-"Try again",0
-"Refresh page",0
-"Contact support",0
-"Live chat",0
-"Send message",0
-"Send email",0
-"Submit feedback",0
-"Rate this app",0
-"Later",0
-"I'll do it later",0
-"Not right now",0
-"Ask me tomorrow",0
+Don't show again,0
+Do not show this again,0
+Hide this message,0
+Dismiss,0
+Not interested,0
+Unsubscribe,0
+Unsubscribe from emails,0
+Stop sending emails,0
+Switch to monthly billing,0
+Pay yearly and save,0
+Add insurance,0
+Add travel insurance,0
+Skip for now,0
+Skip this step,0
+Continue without saving,0
+Back to home,0
+Return to store,0
+Retry,0
+Try again,0
+Refresh page,0
+Contact support,0
+Live chat,0
+Send message,0
+Send email,0
+Submit feedback,0
+Rate this app,0
+Later,0
+I'll do it later,0
+Not right now,0
+Ask me tomorrow,0
 "No, don't remind me",0
-"Never ask again",0
-"Continue shopping",0
-"Continue browsing",0
-"Search",0
-"Filter results",0
-"Sort by price",0
-"Sign up",0
-"Log in",0
-"Log out",0
-"Create account",0
-"Reset password",0
+Never ask again,0
+Continue shopping,0
+Continue browsing,0
+Search,0
+Filter results,0
+Sort by price,0
+Sign up,0
+Log in,0
+Log out,0
+Create account,0
+Reset password,0
+No thanks. I don't like free things...,1
+I don't feel lucky,1
+I don't want to save money,1
+"No, I'll rather pay full price.",1
+"No thanks, I'll pay full price",1
+I'll Shop Without A Discount,1
+"NO THANKS, I DON'T MIND MISSING OUT",1
+I do not want to protect my item,1
+No thanks I definitely measured correctly,1
+"No thanks, I dont want a discount",1
+"No thanks, I'd rather pay full price.",1
+No thanks. I don't want deals.,1
+"NO, I'LL PAY FULL PRICE",1
+"No thanks, I don't like fun and games.",1
+"No, thank you. I prefer to pay the full price",1
+"No Thanks, I don't like exclusive deals.",1
+"No thanks, I'd like 0% off",1
+"No Thanks, I Don't Want a Free Gift",1
+"No Thanks, I Prefer Paying Full Price",1
+"No thanks, I don't like promotions and exclusive content.",1
+"No thanks, I don't like discounts",1
+"no thanks, I'll save money another day",1
+"No Thanks, I rather pay full price",1
+"No Thanks, I Don't Want a Discount",1
+I'd rather pay full price,1
+"No, I don't want a discount",1
+"No thanks, I don't want the free gift.",1
+"NO THANKS, I'LL JUST WALK",1
+"NO, I DON'T FEEL LUCKY",1
+No thanks - I don't want to save money,1
+"NO THANKS, I DON'T WANT TO SAVE",1
+I Don't Like to Save Money,1
+I'LL PAY FULL PRICE,1
+"No thanks, I'd rather not win.",1
+I'd rather not save,1
+"no thanks, I hate fun & games",1
+"No thanks, I'd rather pay more",1
+"No thanks, I don't want 15% off",1
+"No thanks, I'll be the last to know.",1
+"No Thanks, I'll let this offer sail away",1
+"No thank you, I prefer to pay full price",1
+"I DON'T LIKE FREE GIFTS, NO THANKS",1
+"No, I'd rather pay full price.",1
+"No Thanks, I Don't Like Exclusive Offers.",1
+"No thanks, I hate cool stuff",1
+"No thanks, I don't like FREE stuff.",1
+"No thanks, I don't like deals.",1
+"No thanks, I like full price",1
+"no thanks, I don't like to save",1
+"No thanks, I despise coupons!",1
+"No thanks, I hate saving money",1
+"No thanks, I don't want any deals",1
+"No thanks, free stuff isn't for me.",1
+"NO THANKS, I DON'T WANT 20% OFF MY ORDER",1
+"No thanks, I don't want to build one.. I'd rather kick rocks!",1
+"Nah, I like paying full price",1
+"No thanks, I don't like getting free stuff.",1
+"No thank you, I prefer to pay for shipping.",1
+"No thanks, I'll just pay full price.",1
+"No, I'd rather do it the hard way...",1
+I WANT TO PAY MORE LATER ;),1
+"No, I Don't Like Discounts",1
+"No, thanks. I'd prefer not to save.",1
+"No thanks, I'll still want to pay full price",1
+"No thanks, I want to pay full price",1
+"No, I don't want great deals.",1
+"Nah, I'll pay full price",1
+"No Thanks, I like paying full price.",1
+"No thanks, I don't like savings",1
+"No thanks, I prefer to pay more for shoes!",1
+"No thanks, I don't want to save up to 75%",1
+"No thanks, I want to pay the full price.",1
+"No thanks, I prefer to pay full price.",1
+I don't want a discount,1
+"No, thanks. I don't like great deals.",1
+"No thanks, I will pay full price.",1
+"No thanks, I don't want to look my best",1
+"No thanks! I'd rather join the ""Pay Full Price for Things"" club.",1
+"No thanks, I don't like good deals.",1
+"No thanks, I don't want discount",1
+I don't like discounts,1
+"No Thanks, I prefer not to have a protection plan",1
+No I'd rather not hear about exclusive offers and discounts.,1
+No thanks. I love chaos!,1
+"No Thanks, I don't want official software at the best price.",1
+"No thanks, I just want the item",0
+"No thanks, I'm not interested",0
+I already have this item. Do not add this to cart,0
+Uncheck the box if you prefer not to receive email updates.,0
+"No thanks, maybe later",0
+"No thanks, not right now",0
+"No thanks, skip for now",0
+"No thanks, close window",0
+"No thanks, continue without",0
+"No thanks, keep browsing",0
+"No thank you, continue",0
+"No, I am good thanks",0
+Pillowcases & Shams,0
+Write a review,0
+International Shipping Policy,0
+"Clothes, Shoes & Accessories",0
+Primary Arms Scopes,0
+LCD Ribbon Cables,0
+Supply & Demand,0
+Shop the Look,0
+Whey Protein Isolate,0
+You can change your preference here Shop for Select an age,0
+Womens Platform Shoes,0
+Screen print graphics,0
+Thin and tough - protects from minor scratches,0
+A customer service specialist will contact you soon.,0
+Screws & Other Fixings,0
+Use the domain shortly after payment,0
+Office Supplies & Decor,0
+Returns an Item,0
+Hair type: Curly,0
+Search for similiar products,0
+Promaster City Remotes,0
+Send Us Your Jersey,0
+View All Home Office Furniture,0
+Search Result:Search Results:,0
+Hair type: Wavy,0
+Deals of the Week,0
+"... It covers love and loss, friendship and pain through",0
+Sweep Train Simple A Line Tulle Wedding Dress with Appliques and Beading,0
+Fun Treat Tossing,0
+Your shopping bag is empty...,0
+Trousers & Chinos,0
+Pick the price that matches your budget.,0
+NRA Annual Meetings & Exhibits,0
+Netherlands Antilles USD,0
+Was this product description useful?YesNo,0
+Books and Stationery,0
+Most-Hearted Styles Shop Now,0
+Use a clean vase and clean water.,0
+"well, this is awkward.",0
+Watercolour Brushes Toggle category Watercolour Brushes,0
+Q: Will this damage my hair?,0
+"Great prices, professional customer services",0
+"Looks like your cart is empty, let's fix that!",0
+Choose your payment day. View your schedule and select pay now.,0
+Shop Dresses by Occasion,0
+Exclusive offers & discounts for club members via email,0
+Synthesis E-MTB Carbon Wheelset,0
+Frame out of stock in this colour,0
+Hair Care Sets,0
+Patient Transfer Devices,0
+Summer Casual Printed Loosen Short Sleeve T-Shirt,0
+Summer V Neck Solid Color Short Sleeve Waffle T-Shirt,0
+Heart Shaped Cake,0
+Universal Fit Collapsible Smart Phone Stand,0
+Gift Wrapping Supplies,0
+Safe & Secure Checkout,0
+Wall Mounted Air Conditioners,0
+Parad Combo Deals,0
+Last Shape Guide,0
+Baby & Toddler Toys,0
+Cat's Eye Beads,0
+Shop now. Pay later. Always interest-free,0
+Stay with us in India,0
+Wyse Thin Client,0
+Every bicycle tells a story,0
+Intercoms & Doorbells,0
+Boys Purple School Uniforms,0
+Terrarium Light Canopies,0
+Receive news and updates on new products,0
+dFresh - Fresh Products,0
+Thanks! -RMO Team,0
+Welcome To Hotter us,0
+"To enable notifications, click 'Allow' when prompted.",0
+Easy Release Cleat Kit,0
+I've recommended The Keeper of Lost Things to everyone.,0
+Celebrity Synthetic Wigs,0
+Explore The NRA Universe Of Websites,0
+New In Special Occasion,0
+Title of Review,0
+Lens Manual Washer,0
+Our Carbon Footprint,0
+Women's Summer New Clerk Large Size Loose Cotton And Linen Blouse,0
+World of Sweats,0
+Hair Bundles With Closure,0
+and future features included!,0
+Speed Lace Accessory Kit - Orange,0
+Canvas Wall Art,0
+JFN V Neck Lace Cut-Out Basic T-Shirt/Tee,0
+Short Sleeve Dresses,0
+Lack Of Color,0
+Log in / Create an account,0
+Horizon Wide Neck Sweatshirt,0
+All Womens Accessories,0
+Glows In The Dark,0
+Towel Rails & Racks,0
+This is a green tea without the bitterness.,0
+Rate & Review,0
+Share this product,0
+Space Heaters & Workshop Heaters,0
+Animals & Action Figures,0
+Cleaning Brushes & Tools,0
+Free Embroidery Patterns,0
+Mixing & Measuring,0
+The requested page could not be found,0
+View In Your Room,0
+EVO SP All EVO SP parts and accessories,0
+Riding Culture Neue Lifestyle-Marke bei motoin,0
+Ericdress Long Sleeve Mesh Off Shoulder Summer Dress,0
+"To add to Wishlist, please register or sign in.",0
+New In Lunch Boxes,0
+Cayman Islands USD,0
+View All Shoes,0
+Delivery & Offers Terms,0
+Point & Shoots,0
+Already have an account?,0
+"Mystic Topaz: Rings, Earrings, Necklaces and Bracelets",0
+Joybird Design House,0
+What is a cookie?,0
+View All Tops,0
+NEED ADDITIONAL HELP?,0
+Sign In / Join,0
+Remove selected car filter,0
+Shipping and Duties,0
+NFL Enterprises LLC. All Rights Reserved.,0
+"We're sorry, this store is closed.",0
+"touching, funny and romantic",0
+Hair Grooming Appliances,0
+Pedal Refresh Kit - Doubleshot,0
+Shop Plus Shorts by Pattern,0
+Limited Edition Colors,0
+Jewelry and Watches,0
+Shop All Men's Boots,0
+Expand My eBay,0
+"Jumpers, Shirts & T-Shirts",0
+Father's Day Gifts,0
+Extra Soft Cleansing Wipes,0
+Enter Catalog/Email Code,0
+Stay on Next.co.uk,0
+View All Home Accessories,0
+How to cast on,0
+Tree Frog Terrariums,0
+Amazing service and quality! Lee up the excellent work.,0
+"Business, Office & Industrial",0
+Take time to pay.,0
+My Project Lists,0
+Adjustable Cuffs With Inner Knitted Cuff,0
+Report a Fake Product,0
+Shop All NFL,0
+gifts for wife,0
+You have no items in your basket.,0
+Glasses and Goggles,0
+Zero Gravity Lift Chairs,0
+All Cross Stitch Patterns,0
+Year of Ours,0
+How to Recycle,0
+Color Yellow Smoke Blue Pink Orange,0
+Art & Crafting Tools,0
+Contact Lens Washer,0
+Every Purchase Helps Your NRA:,0
+BACK TO TOP,0
+We are currently accepting and processing orders from following:,0
+What could have caused this?,0
+"Plus, get free shipping on your first order!",0
+Summer Casual Printed Short Sleeve T-Shirt,0
+Join NRA or Renew,0
+Become an Affiliate,0
+By Brand All Men's Brands,0
+Read the FAQ,0
+All Birthday Gifts,0
+Data Processor Privacy Policy: https://videoly.co/privacy-policy,0
+V-neck Casual Loose Embroidered Short Sleeve Blouse,0
+Material: Made with Cordura fabric,0
+Certified Face Masks,0
+Price Low To High,0
+Women's Acid Wash Scoopneck Sweater,0
+Boys Grey School Uniforms,0
+View All Mattress Accessories,0
+The page you were looking for doesn't exist.,0
+Stay in the Know,0
+V-neck Casual Loose Vintage Print Short Sleeve T-shirt,0
+Thank you for posting a question!,0
+Synthesis XCT Alloy Front Wheel,0
+Shop Tops by Pattern,0
+Get The Look The Full Story Shop Now Read More,0
+Don't worry. We've got your back.,0
+Crossbody & Belt Bags,0
+Transmission and Driveline,0
+"Metal - Brass , hollow from inside",0
+to read up about,0
+PG Picks: Skin Care for Incontinence,0
+Returns / Warranty,0
+Institute for Legislative Action,0
+"from Korea, South",0
+Black / White Refine by Color: Black / White,0
+Call It Spring,0
+Infrared Night Vision,0
+Download mobile app,0
+Rare Book Conditions,0
+We don't give out your details to third parties.,0
+Short Sleeve T-Shirts,0
+Bearded Dragon Substrates,0
+Toddler Girl Jumpsuits and Rompers,0
+Enable cookies to use the shopping cart,0
+Shopping with JD,0
+All Brands A-Z,0
+Light Blue Regular Fit Single Cuff Easy Care Shirt,0
+Salt Bender Tank and Shorts Combo,0
+Diamond Nose Studs,0
+"Customize your phone with hundreds of grips, cases, wallets, and more.",0
+Add to Wish List Add to Compare,0
+Politics And Legislation,0
+Gift Cards Collection,0
+We guarantee to match a lower online price.,0
+About Cheryl's Business Gifts,0
+Synthesis E-MTB Alloy Rear Wheel,0
+Great for shine,0
+"Paper, Pads & Blocks Toggle category Paper, Pads & Blocks",0
+Christmas Craft Ideas,0
+Shirts & Blouses,0
+JFN Ladies Flat Embroidered Slip-On Dirty Shoes Vintage Thong Sandals,0
+Added to Favorites,0
+Plus Size Graphic Tops,0
+Interactive Tent Finder,0
+take me back to shopping,0
+Solar Powered Paw Print Ground Light,0
+Romantic Ball Gown Tulle Spaghetti Sleeveless Tier Flower Dirl Dress,0
+Midleton Very Rare,0
+Pillow & Foam Bed Wedges,0
+Love the way you pay,0
+Victoria Victoria Beckham,0
+Strength & Functional Training,0
+Motion Control System,0
+View All Home Accents,0
+SUBSCRIPTION SUCCESSFUL. THANK YOU!,0
+Fashion Floral Short Sleeve Dress,0
+Boys Red School Uniforms,0
+SAA Standard Membership - Credit/Debit Card - Automatic Annual Fee,0
+Laundry & Cleaning,0
+Entertainment Centers & TV Stands,0
+STAY IN THE LOOP!,0
+JFN Crew Neck Floral Vacation T-Shirt/Tee,0
+Indoor Festive Lights,0
+Synthesis Alloy Collection,0
+Events and Entertainment,0
+About UsNews & Articles,0
+Low Maintenance Plants,0
+Men's Apparel Collection,0
+View All Parts,0
+Shop all interactive whiteboards,0
+"to resolve the issue, or",0
+Shop by Activity,0
+Lace Front African American Wigs,0
+PAVILION LONG SLEEVE SHIRT DRESS Cornflower Stripe,0
+Icon MTB Socks - Black/Green,0
+Signup for email updates from Car and Truck Remotes!,0
+"Easy, awesome! ready to go. Held a charge first night",0
+CPUs & Processors,0
+Candy & Snacks,0
+Wedding Cross Stich & Embroidery Patterns,0
+Choose Type of Cookies You Accept Using,0
+Mixed Wine Cases,0
+Cooling & Air Treatment,0
+Select Your Year,0
+What treats can I use?,0
+Terms of Service,0
+Surgical & Face Masks,0
+Shop Men's Styles,0
+Choosing the Best Plus Size Briefs,0
+Crossman Air Pistols,0
+Jewelry Care Kit,0
+Give a Gift,0
+Speak with our customer-care executive who will help you with your buying.,0
+Please note: we do not ship to PO Boxes,0
+A-Z Luxury Brands,0
+Shotgun Bore Mops,0
+JFN Scallop V Neck Solid Casual T-Shirt/Tee,0
+Crochet Baby Patterns,0
+Home / Black Tapered Belted Cigarette Trousers - Myasia,0
+"Once a celebrated author of short stories now in his twilight years,",0
+Brand case & cloth included,0
+MORE WAYS TO SHOP,0
+Your shopping cart is empty.,0
+Mallet E Speed Lace - Black/Silver,0
+This campaign was taken down for content reasons,0
+Bob Ross Oil Brushes,0
+Terra - Medium Brown,0
+Work With More Buyers And Sellers?,0
+Round Neck Casual Loose Patchwork Printed Short Sleeve Blouse,0
+A Ritual of Light,0
+Build your own powerful multi-vendor marketplace website,0
+NRA Firearms For Freedom,0
+Printed Long Sleeves Casual Blouse For Women,0
+Straight Hair Extensions,0
+Radio and GPS Pouches,0
+Anniversary Gifts by Year,0
+All Scrapbooking Supplies,0
+HOW TO MANAGE SIDE EFFECTS,0
+Item added to cart. View cart and check out. Close,0
+Heat Mats & Strips,0
+This is how you can reject or delete your cookies,0
+Toddler Boy Underwear and Undershirts,0
+Collegiate Shooting Programs,0
+Supporting All Artists Create because you can,0
+Delivery & Returns,0
+Grocery & Liquor,0
+Great for keeping track of your pup while at work,0
+Looking for your order history?,0
+eWriters & Graphics Tablets,0
+EU Delivery & Returns,0
+Mobile Terms of Use,0
+Box Springs & Foundations,0
+Men's Pullover Sweaters,0
+About Ruth Hogan,0
+Perhaps you could...,0
+Casual V-Neck Sleeveless T-Shirt,0
+Redeem Gift Certificates,0
+Frequently Asked Questions,0
+Code of Conduct,0
+Macro Focussing Rails,0
+"Howdy stranger, looks like your trail has hit a dead end.",0
+Maker Faire News,0
+What's New New arrivals daily,0
+Party & Birthday Novelties,0
+Data Processor: Amobee,0
+new merch coming soon,0
+Add your favourites to cart,0
+Also notify me about New Arrivals!,0
+All Personalised Gifts,0
+Sorry! This product is no longer available,0
+Colored Contact Lenses,0
+Beach Towels & Mats,0
+"-- Preeti Shenoy, author of THE RULE BREAKERS",0
+Royal Python Vivariums,0
+Stone Island Junior,0
+Bob's For Business,0
+Boys Green School Uniforms,0
+Pay Securely with Trespass,0
+Functional Marketing Cookies,0
+Sale Coats and Jackets,0
+Shop By Brands,0
+Shoes & Clothing,0
+Herbaceous oil rich in anti-aging polyphenols.,0
+Latest looks from Myleene Klass Shop now,0
+Auto Delivery Program,0
+Pro Boost Treatments,0
+Baby Nursing & Feeding,0
+V-neck Printed Loose Short-sleeved T-shirt,0
+Something went wrong. Please try again,0
+Gift Card FAQs,0
+Ducted Vacuum Cleaners,0
+Work Solid Simple Crew Neck Half Sleeve Top,0
+White Plus Size Clothing,0
+White Camo Windbreaker - Rock N' Roll,0
+Lifestyle / Music,0
+How Do I Rinse Off My Overnight Hair Oil Treatment?,0
+Watches & Accessories,0
+Back by Demand,0
+I am very pleased with the service I received.,0
+shop by trend,0
+Delivery & support,0
+The product you requested is not available in the selected country,0
+Baby Cross Stitch & Embroidery Patterns,0
+Data Processor Privacy Policy: https://triplelift.com/privacy,0
+Data Processor Privacy Policy: https://casalemedia.com/,0
+Polar Lights II,0
+Shop by Health Goals,0
+Shop Safely And Securely,0
+powered by: Cookie Information,0
+Free Shipping & Easy Returns always!,0
+Please try again,0
+How Do Our Crystals Looks in Real Life?,0
+You might also like,0
+Shop By Fabric,0
+View all Ink categories,0
+Intercoastal Performance Pant - True Navy,0
+Bike Parts & Components,0
+Estimated VAT overview,0
+Hand & Foot Skin Care,0
+Best Deals of the Month: April Edition,0
+Subscribe To Us Subscribe,0
+Recovery Best Sellers,0
+U.S. Vape Mail Ban FAQs,0
+Sale Womens Clothing,0
+Why I chose this:,0
+Watch how its done,0
+View all Oil & Acrylic Brushes categories,0
+Long and Tall,0
+"Sign up for the latest updates, products and offers",0
+Shop Sale by Print,0
+The Hoop Destination. Discover more,0
+Not sold separately,0
+Plus Size Ripped Jeans,0
+Redirecting to Futech Deals for secure checkout...,0
+All Men's Brands,0
+Long Sleeves Nightwear,0
+Hairy Chest T-Shirt And Shorts Combo,0
+Covered all grays,0
+Oxfords & Loafers,0
+Reloading & Ammunition,0
+Stone Cold Steve Austin,0
+Click and Collect T&C,0
+Different Types of Gold,0
+Long African American Wigs,0
+Almost Famous Jeans,0
+Tweet Share Pin It Add Email,0
+Need Help Finding The Right Product?,0
+Brand: NFL Pro Line by Fanatics Branded,0
+Baby Boy Jumpsuits and Rompers,0
+Choose which store you would like to visit,0
+Mom & Baby,0
+Please add products to see your site in action,0
+BSA FAC Air Rifles,0
+style to command,0
+Ladies Flower Print Casual Fashion Dress,0
+Bath Bombs & Salts,0
+Keep up with crankbrothers,0
+Casual Sheath Chiffon Sequins Straps V-neck Sleeveless Bridesmaid Dress,0
+"Port, Sherry & Sweet Wine",0
+Engine Cooling System,0
+How/why the homepage uses cookies,0
+mens long sleeve organic shirt,0
+No reviews yet Write a review,0
+TERMS OF SALE,0
+Back Yard & Spa,0
+Nightforce New Year Clearance,0
+Custom Board Quote,0
+Landofcoder can power almost ANY marketplace you think of,0
+Excellent service all round,0
+Nighty For Honeymoon,0
+Shop All Vape Kits,0
+THE SET INCLUDES:,0
+Womens Plaid Clothing,0
+Fashion Short Sleeve Crew Neck Print Dress,0
+Articles: Medical Matters,0
+All Girls Clothing,0
+Join the Team,0
+Vintage Fancy Red Bracelet Watch Women's,0
+What Are Healing Crystals?,0
+Carpet Python Vivariums,0
+Power Button Covers,0
+Shop All Golf Balls,0
+Sunglasses and Eyewear,0
+"Dog Collars, Leads & Tethers",0
+Optimized Patch System,0
+WWE New Arrivals,0
+SAA Oil & Acrylic Brushes,0
+Vacation One Shoulder Loosen Long Sleeve Woven Dress,0
+Lip Balms & Treatments,0
+High Gable Sheds,0
+Air Purifying Plants,0
+All Little Boys Clothing,0
+History Of The NRA,0
+Used Leica Cameras,0
+View All Bearings,0
+American Diamond Earrings,0
+Packed with Super Citrimax,0
+"Check your orders, in-store quotes & more",0
+The Wizard of Oz,0
+Prices shown for delivery to JAPAN Change delivery country,0
+Clearance Optic Accessories Deals,0
+Highline Double Wheel Bag,0
+Lease to Own conditions,0
+Tidal Waves Collection,0
+Trowels & Putty Knife,0
+Gifts By Price,0
+Kinky Curly Wigs,0
+Digital Device Covers,0
+beautifully written prose,0
+Corporate Responsibility Report,0
+BROKEN REMOTE? FIX IT YOURSELF AND SAVE HUGE,0
+Select shake flavor:,0
+Browse by A-Z,0
+Set SALE Into Summer,0
+IZZY MIDI DRESS Ivory,0
+Gold Refine by Color: Gold,0
+View All Homeware,0
+Explore more styles from this printspiration,0
+"Sponges, Mitts & Bath Brushes",0
+Crystal Lotus Sriyantras,0
+Need a Hand?,0
+lego harry potter,0
+Most of our orders are from repeat customers.,0
+New In Bottoms,0
+Base Layer & Thermals,0
+'Keeper of Lost Things',0
+Hair Care Remedies,0
+Cincinnati Bengals T-Shirts,0
+Accessibly App features,0
+Scarves & Snoods,0
+OH SHIP! Looks like that page wasn't found,0
+Exotic Bird Food,0
+Summer Simple Breathable Socks,0
+Value of Product,0
+Jeanne E. Bray Memorial Scholarship,0
+Camo Shirts & T Shirts,0
+TRE by Natalie Ratabesi,0
+"Sign Up To Our Newsletter To Receive News, Offers And Promotions.",0
+Sale By Category,0
+Floral Cross Stitch & Embroidery Kits,0
+Dog Whistles & Lanyards,0
+Manage Consent Preferences,0
+Select Occasion close,0
+View All New Arrivals,0
+View All Apartment,0
+TV & Home Appliances,0
+Ericdress Summer Patchwork Polyester Long Women's Tank Top,0
+Bento Lunch Boxes & Food Containers,0
+VUSE Alto Menthol Pods,0
+Rose Gold Shoes,0
+Sign in & make your visit all about you,0
+Taxes and shipping will be estimated at checkout.,0
+Men's Sports Bottoms,0
+Shop By Shape,0
+This link will open in a new window,0
+Low Price Guarantee,0
+Out of Stock!,0
+Just BEE Queen,0
+Unique and personalized products to go as yourself.,0
+"Get inspiration, new arrivals and the latest offers to your inbox.",0
+Custom Kids Headwear,0
+Return my item,0
+Baby Size Guide,0
+Drive and Focus,0
+We are not currently accepting orders from outside of the UK.,0
+NRA Whittington Center Store,0
+New Vintage Stylish Belt Watch - Women,0
+First to know about upcoming tastings & events,0
+Why buy from us,0
+Plus Size Shirts and Blouses,0
+A Date With Duchess,0
+Wish Your Loved Ones Instantly with Ferns N Petals International Services,0
+What's New By Category,0
+B-Series Truck remotes,0
+Retro Cordless Edison Bulb Lamp,0
+Speed Lace Accessory Kit - Silver,0
+Here to help,0
+Comfy and looks great,0
+Kick those cravings,0
+Free climate compensated shipping & returns,0
+"Location: Kansas City, MO",0
+Resend One time Pin,0
+Custom Women's Apparel,0
+Ask a Question,0
+Don't leave without taking discount,0
+View your order history,0
+Carports & Garages,0
+Optics and Mounts,0
+Don't Know Pincode?,0
+Game Extraction & Prep,0
+Baby Girl Shoes,0
+Books About Indian Culture,0
+"For any other inquiries, Click here",0
+Lean To Sheds,0
+Cordless Phones For Seniors,0
+Bra Panty Set,0
