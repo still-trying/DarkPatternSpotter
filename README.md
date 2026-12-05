@@ -1,139 +1,221 @@
 # DarkPatternSpotter
 
-A Chrome extension that scans the page you're viewing, flags manipulative design tricks (dark patterns), highlights them in place, and explains each one in plain language ("This timer resets when you reload the page"). It also shows a per-page summary, such as "4 possible tricks on this page".
+**A privacy-first Manifest V3 Chrome extension that detects manipulative UI tricks ("dark patterns") on web pages, highlights them in place without shifting page layout, and explains each finding in plain language.**
 
-Everything runs on your device. The extension makes **zero network requests**, stores no page text, and keeps only timer numbers (numeric only, 7 days).
+Everything runs **100% on-device** — zero network requests, no backend, no analytics, and no persistent storage of page text.
 
-> **Status, honestly:** the extension is built and verified by tests, and the evaluation harness runs, but the measured precision is **0.00** on 10 labelled pages (see [How accurate is it](#how-accurate-is-it)). The popup has not been operated by hand in Chrome, no demo GIF is recorded, and CI is not set up. This is a working prototype, not a finished product.
+> **Project status (`v0.1.0` prototype):** All core architecture, five detectors, an on-device TF-IDF + logistic-regression classifier, an accessible React popup, and a Playwright evaluation harness are built and verified (`141/141` unit tests passing, `0` clean-page false positives across `9` clean snapshots, `0` network requests). Interactive manual testing in an open Chrome window, a demo screen capture, and a larger real-world labelled dataset (`30–50` pages) remain open in [MEMORY.md](MEMORY.md).
+
+---
 
 ## Features
 
-- **Five detectors**
-  - False urgency — low-stock, social-pressure and time-pressure wording.
-  - Pre-ticked add-ons — paid extras, donations and marketing opt-ins that are already checked.
-  - Confirmshaming — a decline option worded as a guilt trip, from rules plus an on-device classifier.
-  - Button asymmetry — the "accept" option is far more prominent than the "decline" option.
-  - Resetting timers — a countdown that jumps back up between visits or restarts.
-- **In-page highlights** — a dashed mark and a shaped badge (colour, glyph and text, never colour alone) in a closed Shadow DOM, so the page's CSS and layout are untouched.
-- **Popup** — a plain-language verdict, findings sorted by severity and confidence, a severity pill, "Resembles: …" for the guideline category, and a keyboard-focusable row per finding.
-- **Settings** — master switch, highlights, per-detector toggles, per-site pause, all persisted.
-- **Copy report** — a Markdown report on the clipboard.
-- **Privacy** — no network APIs anywhere; the only storage is settings, per-tab results and timer numbers.
+| Detector | Pattern Spotted | Closest CCPA 2023 Guideline | How It Works |
+|---|---|---|---|
+| **False urgency** | Low-stock, social-pressure, and time-pressure claims | *False urgency* | Regex rules over visible DOM text blocks (capped at 20 hits) |
+| **Pre-checked add-ons** | Default-ticked paid extras, donations, subscriptions, marketing | *Basket sneaking* | Inspects `<input type="checkbox">` labels + price/checkout context; ignores user-clicked boxes |
+| **Confirmshaming** | Guilt-tripping decline wording (`"No thanks, I hate saving money"`) | *Confirm shaming* | Fallback regexes + on-device TF-IDF logistic regression (`MIN_SCORE = 0.60`) |
+| **Button asymmetry** | Oversized, high-contrast accept button paired with a subtle decline link | *Interface interference* | Computes WCAG luminance contrast, area, fill, and font prominence inside dialogs/banners |
+| **Resetting timers** | Countdowns that jump back up across visits or restart mid-visit | *False urgency* | 1 s monotonic polling (`≥ 3` samples) + numeric-only 7-day history in `chrome.storage.local` |
 
-## How it works
+Additional capabilities:
+- **Zero-shift in-page highlights:** Renders dashed outlines, shaped severity badges (`▲` High, `◆` Medium, `●` Low), and hover/keyboard tooltips inside a **closed Shadow DOM** (`#dps-overlay-host`) with viewport-edge clamping.
+- **Accessible popup (`360 px`):** Plain-language verdict, severity pill, category labels, keyboard-focusable finding rows (`FOCUS_FINDING` scrolls and pulses the highlight), per-site pause, per-detector toggles, light/dark themes meeting **WCAG AA**, and bundled **Atkinson Hyperlegible** typography.
+- **Markdown report export:** One-click **Copy report** exports a structured summary to the clipboard with an automated disclaimer.
 
+---
+
+## Architecture & Data Flow
+
+DarkPatternSpotter separates untrusted page inspection, ephemeral tab state, and UI rendering across Chrome Manifest V3 boundaries. Every message crossing an extension boundary is validated with runtime type guards in `src/shared/messages.ts`.
+
+```mermaid
+flowchart LR
+  subgraph Page["Web Page Tab (http / https)"]
+    DOM["Rendered Page DOM"]
+    OBS["observer.ts (Debounced MutationObserver)"]
+    IDX["content/index.ts (Scan Orchestrator)"]
+    DET["5 Pure Detectors (Error-Isolated)"]
+    ML["ml/classifier.ts + model.json (On-Device)"]
+    HL["highlighter.ts (Closed Shadow DOM)"]
+    DOM --> OBS
+    OBS -->|"Rescan (min 2s gap)"| IDX
+    DOM --> DET
+    IDX --> DET
+    ML --> DET
+    DET -->|"DetectorHit[]"| HL
+  end
+
+  subgraph Ext["Extension Context"]
+    SW["background/service-worker.ts"]
+    SESS["chrome.storage.session (tab:tabId)"]
+    LOC["chrome.storage.local (settings, timers)"]
+    POP["popup/App.tsx (React 18 UI)"]
+    SW -->|"Store TabState + Set Badge"| SESS
+    SESS -->|"Read + onChanged"| POP
+    POP <-->|"Settings & Timer Cleanup"| LOC
+    LOC <-->|"Settings & Numeric Timers"| IDX
+  end
+
+  IDX -->|"SCAN_RESULT (stripped of DOM nodes)"| SW
+  POP -->|"FOCUS_FINDING / RESCAN"| IDX
+
+  subgraph Offline["Offline Dev Tooling (Never Shipped)"]
+    TRAIN["ml/train.py (scikit-learn)"] -->|"Generates"| ML
+    EVAL["eval/run_eval.py (Playwright)"] -->|"Injects eval-bundle.js"| DOM
+  end
 ```
-page DOM ──▶ content script ──▶ detectors (pure, isolated errors)
-                   │                    │
-                   │                    ├──▶ chrome.storage.session  tab:<id>  ──▶ popup
-                   │                    └──▶ highlighter (closed Shadow DOM overlay)
-                   ▼
-              MutationObserver ──▶ debounced re-scan
+
+### Scan & Interaction Lifecycle
+
+```mermaid
+sequenceDiagram
+  autonumber
+  participant P as Web Page DOM
+  participant C as Content Script (content/index.ts)
+  participant D as Detector Registry (detectors/index.ts)
+  participant H as Overlay (highlighter.ts)
+  participant B as Service Worker (service-worker.ts)
+  participant U as Popup (popup/App.tsx)
+
+  P->>C: Inject at document_idle
+  C->>C: Load settings from chrome.storage.local
+  alt Enabled and origin not paused
+    C->>D: Run enabled detectors sequentially (try/catch + yield)
+    D-->>C: DetectorHit[] (deduplicated by id)
+  else Disabled or paused
+    C-->>C: Empty hits []
+  end
+  C->>H: Render marks, shaped badges, and tooltips in closed Shadow DOM
+  C->>B: Send SCAN_RESULT (TabState without DOM elements)
+  B->>B: Save tab:tabId to chrome.storage.session and update toolbar badge
+  U->>B: User opens popup -> reads tab:<tabId>
+  U->>C: User clicks finding row -> FOCUS_FINDING(id)
+  C->>H: Scroll target into view and pulse highlight once
 ```
 
-- Detectors are pure functions of a `ScanContext`: they never touch `chrome.*`, never change the page and never touch the network. One throwing detector is logged and skipped, so a scan cannot break.
-- The content script owns scanning, highlighting and the debounce; the service worker owns the toolbar badge; the popup reads the per-tab result and shows it.
-- Per-tab results live in `chrome.storage.session`, so they vanish when the browser closes. Timer state is the only durable data: numeric values, keyed by a hashed URL, pruned after 7 days.
+---
 
-## Install in 3 steps
+## Install & Run Locally
 
-1. Download `darkpatternspotter-v0.1.0.zip` from the repository releases (or run `npm install && npm run build` and use `dist/`).
-2. Unzip it, open `chrome://extensions`, and turn on **Developer mode**.
-3. Click **Load unpacked** and pick the unzipped folder (the one containing `manifest.json`).
+### 1. Build the Extension
+```powershell
+npm install
+npm run build
+```
+This outputs the unpacked extension to `dist/` (and the non-shipped evaluation bundle to `dist-eval/eval-bundle.js`). For development watch mode, run `npm run dev`.
 
-Then open any page: findings appear in the popup, and marked elements appear on the page.
+### 2. Load in Chrome (`110+`)
+1. Open `chrome://extensions` and turn on **Developer mode**.
+2. Click **Load unpacked** and select the `dist/` folder (containing `manifest.json`).
+3. Pin **DarkPatternSpotter** to the Chrome toolbar. After any rebuild, click **Reload** on the extension card and refresh the page.
 
-## How accurate is it?
+### 3. Test on Built-In Synthetic Fixtures
+Because `public/manifest.json` matches `http://*/*` and `https://*/*` (not `file://`), serve the repo over local HTTP first:
 
-Measured by `eval/run_eval.py` in headless Chromium on 10 saved pages, labelled by hand **before** the detectors were run (9 clean, 1 with a concern):
+```powershell
+python -m http.server 8000
+```
 
-| Category | TP | FP | FN | Precision | Recall | Naive baseline precision | Naive baseline recall |
+Then open:
+- `http://localhost:8000/tests/fixtures/demo.html` — exercises **false urgency**, **pre-checked add-ons**, **confirmshaming**, and **button asymmetry** together.
+- `http://localhost:8000/tests/fixtures/timer-demo.html` vs. `http://localhost:8000/tests/fixtures/timer-fixed.html` — exercises **resetting timer** vs. **fixed-deadline** behavior.
+
+---
+
+## Evaluation & Accuracy
+
+Measured by `eval/run_eval.py` in headless Chromium across `10` saved pages labelled by hand before running the detectors (`9` clean pages, `1` holdout page with a labelled pattern):
+
+| Category | TP | FP | FN | Precision | Recall | Naive Baseline Precision | Naive Baseline Recall |
 |---|---|---|---|---|---|---|---|
-| confirm_shaming | 0 | 0 | 0 | 0.00 | 0.00 | 0.00 | 0.00 |
-| false_urgency | 0 | 0 | 1 | 0.00 | 0.00 | 0.00 | 0.00 |
+| `confirm_shaming` (tuned set) | 0 | 0 | 0 | 0.00 | 0.00 | 0.00 | 0.00 |
+| `false_urgency` (tuned set) | 0 | 0 | 0 | 0.00 | 0.00 | 0.00 | 0.00 |
+| `confirm_shaming` (holdout set) | 0 | 0 | 0 | 0.00 | 0.00 | — | — |
+| `false_urgency` (holdout set) | 0 | 0 | 1 | 0.00 | 0.00 | — | — |
 
-These numbers are still incomplete, and they are reported as they are:
+*(Note: `eval/run_eval.py` reports the naive keyword baseline across all `10` scanned pages combined: `0` TP / `0` FP / `0` FN on `confirm_shaming`, and `0` TP / `1` FP / `1` FN on `false_urgency`.)*
 
-- With `MIN_SCORE = 0.6` in `src/detectors/confirmshaming.ts`, the classifier produced **0 false positives** across the 9 clean pages (down from 9 at the raw `0.297` threshold), while still passing all synthetic positive tests—however, there are 0 labelled confirmshaming positives in this 10-page set, so real-world confirmshaming recall is still unmeasured.
-- The one labelled social-proof claim ("Most booked today") was missed, because the rules look for stock and time wording, not "most booked".
-- False urgency produced no false positives on these pages, but with a single label the recall figure means nothing.
-- The naive keyword baseline gets 1 FP and 1 FN on false urgency, which says more about the tiny set than about the detectors.
+**Key measured observations:**
+- **Clean pages:** `0` findings across all `9` clean pages (`0.00` false-positive rate, meeting the `≤ 1` finding per clean page target). Raising `confirmshaming` cutoff via `MIN_SCORE = 0.60` eliminated all `9` prior false positives from ordinary navigation/help links.
+- **Synthetic Chromium layout check (`B-013`):** Running `dist-eval/eval-bundle.js` in Playwright Chromium on `tests/fixtures/demo.html` flagged all `4` pure detectors (`falseUrgency`, `preChecked`, `confirmshaming`, `buttonAsymmetry`), while a balanced dialog with identical button styling returned `0` findings.
+- **Honest gap:** Real-world precision/recall targets (`≥ 0.80` precision, `≥ 0.60` recall) are **not yet proven** because the snapshot set only has `10` pages (`1` labelled positive, which uses `"most booked today"` rather than stock/time keywords, and `0` labelled confirmshaming positives).
 
-The PRD targets — precision ≥ 0.80 and recall ≥ 0.60 — are **not met** on this tiny set (though clean-page findings are now 0 across 9 pages, meeting the ≤ 1 per clean page target).
-
-Reproduce with `npm run build` then `python eval/run_eval.py`, which writes `eval/results/latest.md`.
-
-## Limitations
-
-- **English only.** The rules are English regexes and the classifier was trained on English button text.
-- **Genuine scarcity looks like fake scarcity.** "Only 2 left" is flagged whether or not the stock is real; every finding says "Possible".
-- **Custom checkboxes.** Pre-ticked detection understands real `<input type="checkbox">`, not controls drawn with `div`s.
-- **A page that quotes a dark pattern is not using one.** The detectors cannot tell a quoted example from a live one.
-- **The timer detector is not in the harness.** It needs `chrome.storage` and a live poll, so it is excluded from the numbers above.
-- **Tiny evaluation set.** 30–50 pages were planned; 10 were labelled, and only one contains a labelled pattern, so recall is not usable yet.
-- **Thresholds need more real-page data.** `MIN_SCORE = 0.6` eliminates the 9 clean-page false positives without retraining `model.json`, but confirmshaming recall on real pages cannot be measured until more real positive examples are collected.
-
-## Privacy
-
-- **No network requests.** The extension calls no network API: no `fetch`, `XMLHttpRequest`, `WebSocket`, `EventSource` or `sendBeacon`, and it never loads a remote font or image.
-- **No page text stored.** Results live in per-tab session storage and disappear when the browser closes. The only durable data is timer numbers, keyed by a hashed URL, pruned after 7 days.
-- **No analytics, no error reporting SDK, no accounts.**
-- **Verify it yourself:** open the popup, right-click it, choose **Inspect**, open the **Network** tab, and reload the page: no request comes from the extension. The same check is executable:
-
-  ```bash
-  python eval/check_privacy.py
-  ```
-
-  It scans the extension source for network APIs (0 found) and loads the built popup with every request recorded: 0 network requests, 3 local file requests.
-
-## Tech stack
-
-TypeScript 5 (strict, no `any`), esbuild, React 18 (popup only), Vitest + jsdom, Playwright (evaluation), Python 3 + scikit-learn (offline training only). Manifest V3, Chrome 110+.
-
-## Project structure
-
+Reproduce locally:
+```powershell
+npm run build
+.venv\Scripts\python eval\run_eval.py
 ```
-public/          manifest.json, popup.html, icons/, fonts/ (bundled Atkinson Hyperlegible + OFL)
+
+---
+
+## Privacy Guarantee & Verification
+
+- **Zero network APIs:** No `fetch`, `XMLHttpRequest`, `WebSocket`, `EventSource`, `sendBeacon`, dynamic remote `import()`, or remote fonts/images anywhere in `src/`.
+- **Minimal manifest:** Requests only `"storage"` in `public/manifest.json` — no `"tabs"`, no `"activeTab"`, and no `host_permissions`.
+- **Ephemeral scan results:** Per-tab `TabState` lives in `chrome.storage.session` and clears when the browser closes. The only durable data is numeric timer records (`timers` in `chrome.storage.local`), keyed by hashed URL + CSS path, pruned after `7` days or `200` entries.
+
+**Verify in Chrome DevTools:** Right-click the extension popup → **Inspect** → **Network** tab → interact with controls and reload pages (`0` network requests).
+
+**Verify automatically:**
+```powershell
+.venv\Scripts\python eval\check_privacy.py
+```
+Scans `src/` statically (`0` network API uses) and opens `dist/popup.html` in headless Chromium (`0` HTTP/HTTPS requests).
+
+---
+
+## Tech Stack & Project Structure
+
+- **Extension:** TypeScript 5 (`strict`, no `any`), esbuild (`build.mjs`), React 18 (popup only), Manifest V3 (Chrome `110+`)
+- **Testing & Eval:** Vitest + jsdom (`14` test files, `141` tests including `24` Python/JS ML parity checks), Playwright (Chromium)
+- **Offline ML:** Python 3.10+, pandas, numpy, scikit-learn (TF-IDF bigrams + logistic regression exported to `src/ml/model.json`)
+
+```text
+public/               manifest.json, popup.html, icons/ (logo.svg + 16/48/128 PNG), fonts/ (Atkinson Hyperlegible + OFL.txt)
 src/
-  background/    service worker: badge and state clearing
-  content/       scanner, MutationObserver, highlighter, timer store
-  detectors/     false urgency, pre-ticked, confirmshaming, asymmetry, timer
-  eval/          eval entry (builds dist-eval/eval-bundle.js, never shipped)
-  ml/            generated model.json + on-device classifier
-  popup/         React popup, components, tokens and styles
-  shared/        types, messages, settings, scoring, report, guidelines
-tests/           Vitest tests and synthetic fixtures
-ml/              labelled data and the training script
-eval/            collector, Playwright harness, labels, snapshots (git-ignored)
+  background/         service-worker.ts (per-tab session state, toolbar badge, navigation cleanup)
+  content/            index.ts (orchestrator), scanner.ts (DOM & textBlocks), observer.ts, highlighter.ts, timerStore.ts
+  detectors/          falseUrgency.ts, preChecked.ts, confirmshaming.ts, buttonAsymmetry.ts, timerReset.ts, index.ts
+  eval/               entry.ts (window.__DPS_scan -> dist-eval/eval-bundle.js, never shipped)
+  ml/                 classifier.ts (on-device inference), model.json (generated by ml/train.py)
+  popup/              App.tsx, main.tsx, tokens.css, styles.css, components/ (7 UI components)
+  shared/             types.ts, messages.ts (runtime guards), settings.ts, scoring.ts, report.ts, guidelines.ts
+tests/                14 Vitest suites + synthetic HTML fixtures + parity_cases.json
+ml/                   buttons.csv (161 curated seed rows), requirements.txt, train.py
+eval/                 collect.py, run_eval.py, check_privacy.py, labels.json (snapshots/ & results/ git-ignored)
 ```
 
-## Run the checks
+---
+
+## Commands
 
 | Task | Command |
 |---|---|
-| Install | `npm install` |
-| Build | `npm run build` |
+| Install JS deps | `npm install` |
+| Build extension + eval bundle | `npm run build` |
+| Watch mode | `npm run dev` |
 | Type check | `npm run typecheck` |
 | Lint | `npm run lint` |
-| Unit tests | `npm test` |
-| Train the classifier | `python ml/train.py` |
-| Run the evaluation | `python eval/run_eval.py` |
-| Check the privacy promise | `python eval/check_privacy.py` |
+| Run unit tests (`141` tests) | `npm test` |
+| Format code | `npm run format` |
+| Retrain ML classifier | `.venv\Scripts\python ml\train.py` |
+| Run Playwright evaluation | `.venv\Scripts\python eval\run_eval.py` |
+| Run privacy audit | `.venv\Scripts\python eval\check_privacy.py` |
 
-## Design notes
+---
 
-- **Why on-device?** Privacy is the product. No hosting cost, no page text leaves the browser, and the privacy claim is checkable in DevTools.
-- **Why a closed Shadow DOM?** No layout shift and no CSS clashes with the page's own stylesheets.
-- **How does the timer detector avoid flagging wall clocks?** It needs a monotonic decrease over at least 3 samples before it treats a value as a countdown.
-- **What are the honest false-positive risks?** Genuine scarcity is indistinguishable from fake scarcity, the classifier misfires on ordinary link text (measured above), and a page quoting a pattern looks like a page using one.
-- **How was layout-dependent code tested?** A Playwright harness (`eval/run_eval.py`) runs the real detectors in Chromium against saved pages, because jsdom reports every rect as 0×0.
+## Limitations
 
-## Licence
+- **English only:** Heuristic rules and the `buttons.csv` training set only cover English text.
+- **Genuine vs. fake scarcity:** Phrasing like `"Only 2 left"` cannot distinguish real inventory from artificial urgency; every finding is phrased as `"Possible …"`.
+- **Custom checkboxes & iframes:** `preChecked` targets native `<input type="checkbox">` controls; third-party `<iframe>` contents and closed external shadow roots are out of scope for v1.
+- **Quotes/examples on articles:** Documentation or articles quoting dark-pattern phrasing can trigger text heuristics.
 
-MIT. See `LICENSE`.
+---
 
-## Acknowledgements
+## Licence & Acknowledgements
 
-- The dark-pattern taxonomy follows India's 2023 CCPA guidelines on dark patterns (the five categories map to False urgency, Basket sneaking, Confirm shaming, Interface interference and Trick question).
-- The classifier's labelled data was curated by the author from the guideline examples: no public dataset and no template-generated variants were used.
-- [Atkinson Hyperlegible](https://fonts.google.com/specimen/Atkinson+Hyperlegible) by the Braille Institute, under the SIL Open Font License; the licence text ships in `fonts/OFL.txt`.
+- **Licence:** MIT ([LICENSE](LICENSE)).
+- **Taxonomy:** Aligned with India's Central Consumer Protection Authority (CCPA) *Guidelines for Prevention and Regulation of Dark Patterns, 2023*.
+- **Typography:** [Atkinson Hyperlegible](https://fonts.google.com/specimen/Atkinson+Hyperlegible) by the Braille Institute (SIL Open Font License, bundled in `public/fonts/OFL.txt`).

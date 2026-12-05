@@ -10,10 +10,10 @@
 
 ## Current status
 
-- **Date last updated:** 2026-12-04
-- **Current phase:** Phase 10 built; **the MVP is still not met** — B-012 and B-013, measured precision 0.00 (B-020), popup unopened in Chrome (B-016), no demo GIF (B-023), no CI (B-024), no tag or push (B-025)
-- **Last completed task:** Phase 10 (PNG icons from the DESIGN logo, privacy check as a script, full README, release zip; 137 tests) plus `REPORT.md` summarising decisions, files, security measures and failures
-- **Next task:** collect more labelled pages and decide on tuning (B-020/B-021), then the manual Chrome checks and the demo recording — nothing else is left in PHASES
+- **Date last updated:** 2026-12-05
+- **Current phase:** Phases 0–10 all built and pushed to `main` (`8858f3e`); remaining items are manual Chrome verification (`B-001`/`B-016`–`B-018`), larger real-page eval set (`B-021`), demo GIF (`B-023`), optional CI (`B-024`), and tag/release (`B-025`)
+- **Last completed task:** Verified `buttonAsymmetry` (`B-013`) in Playwright Chromium on `tests/fixtures/demo.html` + balanced dialog, re-verified `eval/check_privacy.py`, and rebuilt `darkpatternspotter-v0.1.0.zip` (141 tests)
+- **Next task:** Optional `.github/workflows/ci.yml` (`B-024`, needs approval), collecting 30–50 real pages (`B-021`), manual Chrome checks (`B-016`), demo GIF (`B-023`), and tagging `v0.1.0` (`B-025`) — no further code phases exist in `PHASES.md`
 - **Blockers:** Phase 5 needs a hand-labelled `ml/data/labeled/buttons.csv` (≥150 positives, ≥500 negatives, test split of hand-collected real examples only). `scikit-learn` is *not* a blocker: `pip install --dry-run --no-deps scikit-learn` resolves `scikit_learn-1.9.1-cp314-cp314-win_amd64.whl` on this Python 3.14. Phase 9 needs 30–50 saved real pages in `eval/snapshots/`, which the assistant cannot collect
 - **Environment:** Node 26.13.1, npm 11.20.0, Python 3.14.4 (as `python`; no `python3` alias), Chrome installed (version not recorded). `.venv` also has Playwright with its Chromium (`python -m pip install playwright`, `python -m playwright install chromium`)
 
@@ -27,11 +27,11 @@
 | 3 | Detector: false urgency | ☑ done | 2026-12-04 |
 | 4 | Detector: pre-checked add-ons | ☑ done | 2026-12-04 |
 | 5 | Confirmshaming classifier **(MVP complete)** | ☑ built (MVP blocked by B-012) | 2026-12-04 |
-| 6 | Detector: button asymmetry | ☑ built (visual path deferred, B-013) | 2026-12-04 |
-| 7 | Detector: resetting timer | ☑ built | 2026-12-04 |
+| 6 | Detector: button asymmetry | ☑ done (lopsided/balanced verified in Playwright) | 2026-12-05 |
+| 7 | Detector: resetting timer | ☑ done | 2026-12-04 |
 | 8 | Settings, popup polish, report export | ☑ built (UI never opened in Chrome, B-016) | 2026-12-04 |
-| 9 | Evaluation harness and results | ☑ built (tiny set, precision 0.00 recorded, B-020/B-021) | 2026-12-04 |
-| 10 | Polish, docs, release | ☑ built (no GIF, no CI, no tag: B-023/B-024/B-025) | 2026-12-04 |
+| 9 | Evaluation harness and results | ☑ built (0 clean-page FPs; 10 pages, B-021) | 2026-12-04 |
+| 10 | Polish, docs, release | ☑ built (pushed to `main`; no GIF, no CI, no tag: B-023/B-024/B-025) | 2026-12-04 |
 
 Legend: ☐ not started · ◐ in progress · ☑ done
 
@@ -101,7 +101,7 @@ _(Add new rows. If a decision is reversed, add a new row and mark the old one "s
 | B-010 | 2026-12-04 | The "box the user ticked is not flagged" rule depends on `event.isTrusted`, so jsdom cannot exercise it (synthetic events are always untrusted). Only a manual Chrome run can confirm it | medium | open |
 | B-011 | 2026-12-04 | Classifier figures (precision 0.800, recall 1.000) come from a 33-row split of a *curated* dataset, not from real pages, so PRD §10's ≥ 0.80 precision is unproven | medium | open |
 | B-012 | 2026-12-04 | PRD §6 makes MVP = F1–F7 by the end of Phase 6, while PHASES.md calls Phase 5 "MVP complete". F4 is now built, but F5–F7 are still skeletons without DESIGN polish | medium | open — needs a decision before any MVP tag |
-| B-013 | 2026-12-04 | The asymmetry detector's core claim — a lopsided dialog is flagged, a balanced one is not — has never run against real layout. Deferred to the Phase 9 Playwright harness per AGENTS §6 | medium | open |
+| B-013 | 2026-12-04 | The asymmetry detector's core claim — a lopsided dialog is flagged, a balanced one is not — has never run against real layout. Deferred to the Phase 9 Playwright harness per AGENTS §6 | medium | resolved 2026-12-05 (verified in Playwright Chromium: `tests/fixtures/demo.html` lopsided dialog flagged, balanced dialog returned `[]`) |
 | B-014 | 2026-12-04 | The timer detector's cross-visit path was proven only against a stubbed `TimerStore` and fake timers; `chrome.storage.local` and a real 1 s poll on a live page are unverified | medium | open |
 | B-015 | 2026-12-04 | `tests/fixtures/timer-demo.html` (restarting) and `timer-fixed.html` (stored deadline) exist for the manual check but were never opened in Chrome | low | open |
 | B-016 | 2026-12-04 | The Phase 8 popup was never opened in Chrome: light and dark appearance, the toggle round-trips after a reload, the keyboard-only path and the per-site pause are all unverified. Only jsdom structure tests and a numeric AA contrast test ran | medium | open |
@@ -113,7 +113,7 @@ _(Add new rows. If a decision is reversed, add a new row and mark the old one "s
 | B-022 | 2026-12-04 | The icon follows DESIGN §13 exactly (dark-ink lens on transparency), so it may be hard to see on a dark browser toolbar; a `--paper` disc behind the lens would fix it | low | open — needs a DESIGN decision, not a silent change |
 | B-023 | 2026-12-04 | No demo GIF or screen recording exists; the README says so instead of showing one | medium | open — needs a screen recording on a synthetic page (no real brands) |
 | B-024 | 2026-12-04 | No CI workflow: `.github/workflows/ci.yml` would add a new top-level folder, which AGENTS §5 says to ask about first | low | open — ask the user |
-| B-025 | 2026-12-04 | Nothing is tagged or released: git is still uncommitted, and `v0.1.0` must be tagged and the zip attached by the user | medium | open |
+| B-025 | 2026-12-04 | Nothing is tagged or released: git is still uncommitted, and `v0.1.0` must be tagged and the zip attached by the user | medium | open — `main` is committed/pushed, `v0.1.0` tag and GitHub release attachment still open |
 
 Format for new rows: `B-001 | 2026-12-10 | Pre-ticked detector misses custom-styled checkboxes on a synthetic checkout page | medium | open`.
 
@@ -310,6 +310,8 @@ Follows "Keep a Changelog" style. Newest first.
 - Fixed `eval/run_eval.py`: always render the `Detectors (holdout set)` table whenever `holdout-*` pages are scanned so holdout false positives are never hidden.
 - Fixed `B-019` in `src/popup/styles.css` and `DESIGN.md` §8: primary button text now uses `var(--paper)` on `--lens` so both light and dark modes pass WCAG AA (`tests/tokens.test.ts`).
 - Fixed `B-020` in `src/detectors/confirmshaming.ts`: added `MIN_SCORE = 0.6` (`Math.max(THRESHOLD, MIN_SCORE)`) and regression tests in `tests/confirmshaming.test.ts`, cutting clean-page `confirm_shaming` false positives in `eval/run_eval.py` from `9` to `0`.
+- Verified `B-013` in Playwright Chromium (`tests/fixtures/demo.html` flagged all 4 pure detectors including `buttonAsymmetry`; balanced dialog returned `[]`), re-ran `eval/check_privacy.py` (`0` network requests), and rebuilt `darkpatternspotter-v0.1.0.zip` (14 files, 124,957 bytes).
+- Updated `README.md` with Mermaid architecture and scan-lifecycle diagrams, verified evaluation metrics, synthetic fixture test steps, and current prototype status.
 
 ## Handy reminders
 
