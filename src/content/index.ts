@@ -51,6 +51,14 @@ async function scan(): Promise<void> {
 void scan();
 observeDom(() => void scan());
 
+// Property changes on checkboxes do not mutate the `checked` attribute, so rescan on user toggle
+// (bubble phase runs after preChecked's capture listener marks `touched`).
+document.addEventListener('change', (e) => {
+  if (e.isTrusted && e.target instanceof HTMLInputElement && e.target.type === 'checkbox') {
+    void scan();
+  }
+});
+
 // The popup writes settings; re-scanning applies enabled, pause, highlights and detector toggles.
 chrome.storage.onChanged.addListener((changes: Record<string, chrome.storage.StorageChange>, area: string) => {
   if (area === 'local' && changes['settings']) void scan();

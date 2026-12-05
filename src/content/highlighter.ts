@@ -13,7 +13,7 @@ const CSS = `
   .box { position: absolute; box-sizing: border-box; border: 2px dashed var(--c); border-radius: 4px; background: var(--t); }
   .box.pulse { animation: pulse 700ms ease-out 1; }
   @keyframes pulse { 0% { box-shadow: 0 0 0 0 var(--c); } 100% { box-shadow: 0 0 0 12px transparent; } }
-  .badge { position: absolute; top: -12px; left: -12px; width: 22px; height: 22px; padding: 0; border: 0;
+  .badge { position: absolute; top: -22px; left: -2px; width: 22px; height: 22px; padding: 0; border: 0;
            background: var(--c); color: #fff; font-size: 11px; line-height: 22px; text-align: center;
            cursor: pointer; pointer-events: auto; }
   .badge::after { content: ''; position: absolute; inset: -2px; }
@@ -37,7 +37,7 @@ export interface OverlayPlacement {
   flipTipUp: boolean;
 }
 
-/** Keep the badge and 260 px tooltip inside the viewport near screen edges. */
+/** Keep the badge off the target element (so checkboxes/links remain clickable) and inside the viewport. */
 export function computePlacement(
   rect: Pick<DOMRect, 'left' | 'top' | 'width' | 'height'>,
   vw: number,
@@ -47,8 +47,8 @@ export function computePlacement(
   const boxTop = rect.top - 3;
   const boxWidth = rect.width + 6;
   const boxHeight = rect.height + 6;
-  const badgeLeft = Math.max(-12, 2 - boxLeft);
-  const badgeTop = Math.max(-12, 2 - boxTop);
+  const badgeLeft = Math.max(-2, 2 - boxLeft);
+  const badgeTop = boxTop >= 24 ? -22 : boxHeight < 60 ? boxHeight + 2 : Math.max(-22, 2 - boxTop);
   const tipWidth = Math.min(260, Math.max(0, vw - 16));
   const tipLeft = Math.max(8 - boxLeft, Math.min(0, vw - 8 - boxLeft - tipWidth));
   const flipTipUp = boxTop + badgeTop + 26 + 110 > vh && boxTop > 120;

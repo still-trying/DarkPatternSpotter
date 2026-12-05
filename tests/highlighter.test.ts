@@ -68,14 +68,16 @@ describe('highlighter', () => {
     expect(() => highlighter.clear()).not.toThrow();
   });
 
-  it('keeps badges and tooltips inside the viewport near screen edges', () => {
+  it('keeps badges and tooltips inside the viewport and off the target element', () => {
     const mid = highlighter.computePlacement({ left: 100, top: 100, width: 200, height: 40 }, 1280, 900);
-    expect(mid.badgeLeft).toBe(-12);
-    expect(mid.badgeTop).toBe(-12);
+    expect(mid.boxTop + mid.badgeTop + 22).toBeLessThanOrEqual(100);
     expect(mid.tipLeft).toBe(0);
     expect(mid.flipTipUp).toBe(false);
 
-    const topFlush = highlighter.computePlacement({ left: 0, top: 0, width: 1280, height: 60 }, 1280, 900);
+    const topCheckbox = highlighter.computePlacement({ left: 8, top: 0, width: 180, height: 20 }, 1280, 900);
+    expect(topCheckbox.boxTop + topCheckbox.badgeTop).toBeGreaterThanOrEqual(20);
+
+    const topFlush = highlighter.computePlacement({ left: 0, top: 0, width: 1280, height: 80 }, 1280, 900);
     expect(topFlush.boxLeft + topFlush.badgeLeft).toBeGreaterThanOrEqual(2);
     expect(topFlush.boxTop + topFlush.badgeTop).toBeGreaterThanOrEqual(2);
     expect(topFlush.boxLeft + topFlush.tipLeft).toBeGreaterThanOrEqual(8);
