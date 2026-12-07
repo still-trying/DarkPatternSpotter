@@ -10,9 +10,9 @@
 
 ## Current status
 
-- **Date last updated:** 2026-12-05
-- **Current phase:** Phases 0–10 all built and pushed to `main` (`8858f3e`); remaining items are manual Chrome verification (`B-001`/`B-016`–`B-018`), larger real-page eval set (`B-021`), demo GIF (`B-023`), optional CI (`B-024`), and tag/release (`B-025`)
-- **Last completed task:** Verified `buttonAsymmetry` (`B-013`) in Playwright Chromium on `tests/fixtures/demo.html` + balanced dialog, re-verified `eval/check_privacy.py`, and rebuilt `darkpatternspotter-v0.1.0.zip` (141 tests)
+- **Date last updated:** 2026-12-07
+- **Current phase:** Phases 0–10 all built, verified live in Chrome (`chrome-devtools` MCP), and packaged (`darkpatternspotter-v0.1.0.zip`) with `PRIVACY.md` for Chrome Web Store; remaining items are CWS screenshots/submission, larger real-page eval set (`B-021`), demo GIF (`B-023`), optional CI (`B-024`), and tag/release (`B-025`)
+- **Last completed task:** Added `PRIVACY.md` and linked it from `README.md` after verifying `dist/` live in Chrome (`demo.html`, popup `Settings`, `Copy report`, `Pause/Resume`) and rebuilding `darkpatternspotter-v0.1.0.zip` (141/141 tests, `eval/check_privacy.py` 0 network requests)
 - **Next task:** Optional `.github/workflows/ci.yml` (`B-024`, needs approval), collecting 30–50 real pages (`B-021`), manual Chrome checks (`B-016`), demo GIF (`B-023`), and tagging `v0.1.0` (`B-025`) — no further code phases exist in `PHASES.md`
 - **Blockers:** Phase 5 needs a hand-labelled `ml/data/labeled/buttons.csv` (≥150 positives, ≥500 negatives, test split of hand-collected real examples only). `scikit-learn` is *not* a blocker: `pip install --dry-run --no-deps scikit-learn` resolves `scikit_learn-1.9.1-cp314-cp314-win_amd64.whl` on this Python 3.14. Phase 9 needs 30–50 saved real pages in `eval/snapshots/`, which the assistant cannot collect
 - **Environment:** Node 26.13.1, npm 11.20.0, Python 3.14.4 (as `python`; no `python3` alias), Chrome installed (version not recorded). `.venv` also has Playwright with its Chromium (`python -m pip install playwright`, `python -m playwright install chromium`)
@@ -162,6 +162,13 @@ Targets: precision ≥ 0.80, recall ≥ 0.60, ≤ 1 finding per clean page.
 Use one block per session. Newest at the top.
 
 ```
+### 2026-12-07, Chrome Web Store privacy policy & live Chrome verification
+- Goal: verify live extension UI (including `Settings` and `Copy report`), rebuild the Chrome Web Store zip, and publish `PRIVACY.md` for the Chrome Web Store Privacy tab.
+- Done: verified `dist/` in Chrome (`chrome-devtools` MCP with `--workspace`): 4 highlights on `demo.html`, badge `4 → 3` on uncheck, `Pause/Resume`, `Copy report` Markdown output, 5 detector toggles, and `Clear saved timer data`; rebuilt `darkpatternspotter-v0.1.0.zip` (142,534 bytes, 14 files); created `PRIVACY.md` and linked it in `README.md`.
+- Files changed: `PRIVACY.md` (new), `README.md` (linked `PRIVACY.md`), `MEMORY.md`.
+- Commands run and results: `npm run typecheck` exit 0 · `npm run lint` exit 0 · `npm test` 141/141 passed · `eval/check_privacy.py` exit 0 (0 network requests).
+- Suggested commit message: `docs: add privacy policy for Chrome Web Store`
+
 ### 2026-12-04, Phase 10, session 11
 - Goal: docs and a release a recruiter can understand in 60 seconds.
 - Done: `public/icons/logo.svg` (DESIGN §13) rendered to `icon16/48/128.png` (555/1544/3681 bytes) with Playwright; manifest gained `icons` and `action.default_icon`; `eval/check_privacy.py` (static scan of `src/` for network APIs plus a recorded run of `dist/popup.html`); full README rewrite (pitch, features, how it works, 3-step install, measured table, limitations, privacy proof, stack, structure, commands, design notes, licence, acknowledgements, honest status); git-ignored `darkpatternspotter-v0.1.0.zip` with 14 files, `manifest.json` at the root, icons and fonts included.
@@ -317,6 +324,7 @@ Follows "Keep a Changelog" style. Newest first.
 - Expanded `ml/data/labeled/buttons.csv` to 813 canonical-unique rows (145 pos / 668 neg) using Apache-2.0 `yamanalab/ec-darkpattern` + polite hard negatives and retrained `ml/train.py` (`src/ml/model.json`: 27 KB, 557 terms, threshold 0.318; test split class-1 precision 0.853, recall 1.000; 24/24 parity tests and `0` clean-page FPs in `eval/run_eval.py`).
 - Expanded `ml/data/labeled/buttons.csv` further to 1,833 unique rows (147 pos / 1,686 neg) using remaining `ec-darkpattern` UI & non-confirmshaming strings + 2 `deceptive.design` positives and retrained (`src/ml/model.json`: 64 KB, 1,270 terms, threshold 0.571; 367-row test split class-1 precision 1.000, recall 0.966; `eval/check_privacy.py` 0 requests, `eval/run_eval.py` 0 clean-page FPs, 141/141 tests passing).
 - Loaded the unpacked `dist/` MV3 extension in Playwright Chromium (`--headless=new --load-extension=dist`): caught and fixed two real browser bugs — `.badge` overlapping checkboxes and intercepting pointer events (`src/content/highlighter.ts` now places badges cleanly above/below the target element), and missing live rescan on checkbox `change` (`src/content/index.ts` now rescans on trusted checkbox toggles so badge `4 → 3` and `preChecked` stays suppressed after user re-tick, resolving `B-010` and `B-018`).
+- Added `PRIVACY.md` (linked from `README.md`) documenting zero network requests, on-device DOM scanning, transient `chrome.storage.session` tab summaries, and `chrome.storage.local` storage (`settings` + 7-day numeric-only `timers`) for Chrome Web Store submission.
 
 ## Handy reminders
 
